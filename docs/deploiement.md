@@ -438,7 +438,8 @@ git clone <url-du-depot> ~/domains/votre-domaine.fr/laravel
 cd ~/domains/votre-domaine.fr/laravel
 
 cp .env.example .env      # puis renseigner les valeurs de production
-composer install --no-dev --optimize-autoloader
+composer install --no-dev --optimize-autoloader --no-scripts
+php artisan package:discover --ansi
 php artisan key:generate
 
 php artisan migrate --force
@@ -461,17 +462,26 @@ ici.
 accessible en écriture au groupe ou à tous : un `777` sur `storage` provoque
 lui aussi une erreur 403.
 
-**Toujours `--no-dev`.** Sans cette option, Composer installe les outils de
-développement (PHPUnit, laravel-lang, Pail…), dont l'un appelle `proc_open`,
-désactivé sur le mutualisé. L'installation s'arrête alors sur :
+**Composer ne peut pas lancer ses scripts.** Après avoir installé les
+paquets, Composer exécute `php artisan package:discover` ; pour lancer une
+commande, il a besoin de `proc_open`, désactivé sur le mutualisé.
+L'installation s'arrête alors sur :
 
 ```
-In Process.php line 163:
+In Process.php line 147:
   The Process class relies on proc_open, which is not available on your PHP installation.
 ```
 
-Le site n'est pas cassé : relancer `composer install --no-dev
---optimize-autoloader` retire ces outils, et `package:discover` aboutit.
+Les paquets sont pourtant bien installés. On demande à Composer de ne lancer
+aucun script, et on lance la découverte des paquets soi-même, avec PHP :
+
+```bash
+composer install --no-dev --optimize-autoloader --no-scripts
+php artisan package:discover --ansi
+```
+
+Toujours avec `--no-dev` : les outils de développement (PHPUnit, Pail,
+laravel-lang…) n'ont rien à faire sur le serveur.
 
 ### 11.6 Réglages `.env` propres au mutualisé
 
