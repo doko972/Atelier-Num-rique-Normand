@@ -49,6 +49,9 @@ class SettingSeeder extends Seeder
 
         // SIRET de l'ancien siège de Mondeville, fermé le 23 mai 2026.
         '939 474 755 00013',
+
+        // Adresse de l'ancien nom « Atelier Normand du Web ».
+        'contact@ateliernormandduweb.fr',
     ];
 
     public function run(): void
@@ -137,7 +140,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'email',
-                'value' => 'contact@ateliernormandduweb.fr',
+                'value' => 'contact@numeriquenormand.fr',
                 'group' => 'contact',
                 'label' => 'Adresse électronique de contact',
             ],
