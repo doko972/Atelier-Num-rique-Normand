@@ -38,10 +38,7 @@
                 name="nature"
                 type="select"
                 :label="__('admin.interventions.filters.nature')"
-                :options="[
-                    'sap' => __('admin.interventions.filters.sap'),
-                    'hors_sap' => __('admin.interventions.filters.other'),
-                ]"
+                :options="\App\Enums\InterventionActivity::options()"
                 :value="$filters['nature'] ?? null"
                 :empty-option="__('admin.interventions.filters.all')"
             />
@@ -123,9 +120,8 @@
                                 </td>
                                 <td data-label="{{ __('admin.interventions.columns.activity') }}">
                                     <x-badge :variant="$intervention->activity->badgeVariant()">
-                                        {{ $intervention->isSap() ? 'SAP' : 'Hors SAP' }}
+                                        {{ $intervention->activity->label() }}
                                     </x-badge>
-                                    {{ $intervention->activity->label() }}
                                 </td>
                                 <td data-label="{{ __('admin.interventions.columns.duration') }}">
                                     {{ \App\Support\FrenchFormat::duration($intervention->duration_minutes) }}

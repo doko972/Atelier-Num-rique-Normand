@@ -40,17 +40,15 @@ foreach ([
         ->name(Site\OfferController::ROUTES[$page]);
 }
 
+Route::get('/estimer-mon-projet', Site\EstimateController::class)
+    ->middleware('throttle:recherche')
+    ->name('estimate');
+
 Route::controller(Site\QuoteController::class)->group(function (): void {
     Route::get('/demande-de-devis', 'create')->name('quote.create');
     Route::post('/demande-de-devis', 'store')
         ->middleware('throttle:formulaires')
         ->name('quote.store');
-});
-
-Route::controller(Site\ServiceController::class)->group(function (): void {
-    Route::get('/mes-services', 'index')->name('services.index');
-    Route::get('/mes-services/{category:slug}', 'show')->name('services.show');
-    Route::get('/mes-services/{category:slug}/{service:slug}', 'detail')->name('services.detail');
 });
 
 Route::controller(Site\WorkshopController::class)->group(function (): void {
@@ -62,26 +60,11 @@ Route::controller(Site\WorkshopController::class)->group(function (): void {
         ->name('workshops.register.store');
 });
 
-Route::controller(Site\AppointmentController::class)->group(function (): void {
-    Route::get('/prendre-rendez-vous', 'create')->name('appointments.create');
-    Route::post('/prendre-rendez-vous', 'store')
-        ->middleware('throttle:formulaires')
-        ->name('appointments.store');
-    Route::get('/prendre-rendez-vous/confirmation', 'confirmation')->name('appointments.confirmation');
-});
-
 Route::controller(Site\ContactController::class)->group(function (): void {
     Route::get('/contact', 'create')->name('contact.create');
     Route::post('/contact', 'store')
         ->middleware('throttle:formulaires')
         ->name('contact.store');
-
-    Route::get('/partenariats', 'partnership')->name('partnership.create');
-    Route::get('/partenariats/presentation', 'brochure')->name('partnership.brochure');
-    Route::get('/plaquette', 'leaflet')->name('leaflet');
-    Route::post('/partenariats', 'storePartnership')
-        ->middleware('throttle:formulaires')
-        ->name('partnership.store');
 });
 
 Route::controller(Site\ResourceController::class)->group(function (): void {
@@ -94,8 +77,6 @@ Route::controller(Site\ResourceController::class)->group(function (): void {
 Route::controller(Site\PageController::class)->group(function (): void {
     Route::get('/tarifs', 'pricing')->name('pricing');
     Route::get('/a-propos', 'about')->name('about');
-    Route::get('/demarches-en-ligne', 'onlineProcedures')->name('procedures');
-    Route::get('/securite-et-arnaques', 'security')->name('security');
     Route::get('/questions-frequentes', 'faq')->name('faq');
     Route::get('/declaration-accessibilite', 'accessibility')->name('accessibility');
 });
@@ -111,6 +92,28 @@ Route::get('/politique-de-confidentialite', [Site\PageController::class, 'system
 Route::get('/gestion-des-cookies', [Site\PageController::class, 'system'])
     ->defaults('key', Page::KEY_COOKIES)
     ->name('cookies');
+
+/*
+| Anciennes adresses de l'activité d'aide aux particuliers (fin 2026).
+|
+| Redirigées en 301 vers la page la plus proche : les moteurs de recherche
+| reportent le référencement acquis, et un lien imprimé ou enregistré en
+| favori mène encore quelque part.
+*/
+foreach ([
+    '/mes-services' => '/collectivites/ateliers-numeriques',
+    '/mes-services/{category}' => '/collectivites/ateliers-numeriques',
+    '/mes-services/{category}/{service}' => '/collectivites/ateliers-numeriques',
+    '/demarches-en-ligne' => '/collectivites/ateliers-numeriques',
+    '/securite-et-arnaques' => '/collectivites/ateliers-numeriques',
+    '/prendre-rendez-vous' => '/demande-de-devis',
+    '/prendre-rendez-vous/confirmation' => '/demande-de-devis',
+    '/partenariats' => '/collectivites',
+    '/partenariats/presentation' => '/collectivites',
+    '/plaquette' => '/',
+] as $old => $new) {
+    Route::permanentRedirect($old, $new);
+}
 
 Route::get('/rechercher', Site\SearchController::class)
     ->middleware('throttle:recherche')
@@ -310,6 +313,7 @@ Route::prefix('administration')
                 'official-links' => Admin\OfficialLinkController::class,
                 'workshop-categories' => Admin\WorkshopCategoryController::class,
                 'search-synonyms' => Admin\SearchSynonymController::class,
+                'materials' => Admin\MaterialController::class,
             ] as $segment => $controller) {
                 Route::prefix($segment)
                     ->name("{$segment}.")

@@ -42,7 +42,6 @@ final class StructuredData
             'name' => $settings->string('site_name'),
             'description' => $settings->string('site_tagline'),
             'url' => route('home'),
-            'telephone' => $settings->string('phone') ?: null,
             'email' => $settings->string('email') ?: null,
             'areaServed' => $municipalities
                 ->map(fn ($municipality): array => [
@@ -79,7 +78,6 @@ final class StructuredData
             '@type' => 'Person',
             'name' => $name,
             'jobTitle' => 'Conseiller numérique',
-            'telephone' => $settings->string('phone') ?: null,
             'url' => route('about'),
         ]);
     }

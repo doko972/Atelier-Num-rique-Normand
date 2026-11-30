@@ -40,10 +40,6 @@
             <div class="print-contact">
                 <p><strong>{{ $settings->string('site_name') }}</strong></p>
 
-                @if ($settings->hasPhone())
-                    <p>{{ __('site.call.label') }} {{ $settings->phoneDisplay() }}</p>
-                @endif
-
                 <p>{{ config('app.url') }}</p>
             </div>
         </div>

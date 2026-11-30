@@ -69,6 +69,19 @@ class OfferController extends Controller
         'collectivites_network' => 'city_hall',
     ];
 
+    /**
+     * Situation du simulateur de devis correspondant à la page, s'il y en a.
+     *
+     * @var array<string, string>
+     */
+    public const array ESTIMATES = [
+        'wifi' => 'wifi',
+        'wifi_stone' => 'wifi',
+        'wifi_outdoor' => 'wifi',
+        'wifi_link' => 'link',
+        'wifi_starlink' => 'starlink',
+    ];
+
     public function __invoke(string $page): View
     {
         abort_unless(array_key_exists($page, self::ROUTES), 404);
@@ -79,6 +92,7 @@ class OfferController extends Controller
             'key' => $page,
             'offer' => $offer,
             'quoteUrl' => route('quote.create', array_filter(['profil' => self::PROFILES[$page] ?? null])),
+            'estimateUrl' => isset(self::ESTIMATES[$page]) ? route('estimate', ['situation' => self::ESTIMATES[$page]]) : null,
             'parent' => isset($offer['parent'])
                 ? ['title' => __("offers.pages.{$offer['parent']}.title"), 'url' => route(self::ROUTES[$offer['parent']])]
                 : null,

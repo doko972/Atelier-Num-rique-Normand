@@ -6,7 +6,6 @@ namespace Tests\Feature;
 
 use App\Models\Article;
 use App\Models\PracticalGuide;
-use App\Models\Service;
 use App\Models\SiteSetting;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -74,7 +73,6 @@ class StructuredDataTest extends TestCase
             'accueil' => ['/', 'ProfessionalService'],
             'à propos' => ['/a-propos', 'Person'],
             'questions fréquentes' => ['/questions-frequentes', 'FAQPage'],
-            'sécurité' => ['/securite-et-arnaques', 'FAQPage'],
         ];
     }
 
@@ -94,7 +92,7 @@ class StructuredDataTest extends TestCase
     #[Test]
     public function chaque_bloc_declare_le_vocabulaire_schema_org(): void
     {
-        foreach (['/', '/mes-services', '/questions-frequentes', '/a-propos'] as $uri) {
+        foreach (['/', '/wifi-et-reseau', '/questions-frequentes', '/a-propos'] as $uri) {
             foreach ($this->structuredBlocks($uri) as $block) {
                 $this->assertArrayHasKey(
                     '@context',
@@ -110,7 +108,7 @@ class StructuredDataTest extends TestCase
     #[Test]
     public function le_fil_d_ariane_est_correctement_ordonne(): void
     {
-        $blocks = $this->structuredBlocks('/mes-services');
+        $blocks = $this->structuredBlocks('/wifi-et-reseau');
 
         $breadcrumb = collect($blocks)->firstWhere('@type', 'BreadcrumbList');
 
@@ -150,21 +148,6 @@ class StructuredDataTest extends TestCase
         $this->assertNotNull($schema);
         $this->assertSame($article->title, $schema['headline']);
         $this->assertArrayHasKey('datePublished', $schema);
-    }
-
-    #[Test]
-    public function un_service_expose_sa_famille(): void
-    {
-        $service = Service::query()->published()->with('category')->firstOrFail();
-
-        $blocks = $this->structuredBlocks(
-            route('services.detail', [$service->category, $service], absolute: false),
-        );
-
-        $schema = collect($blocks)->firstWhere('@type', 'Service');
-
-        $this->assertNotNull($schema);
-        $this->assertSame($service->category->name, $schema['serviceType']);
     }
 
     #[Test]

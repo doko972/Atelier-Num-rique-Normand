@@ -16,13 +16,13 @@
     "src": "node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-DMBrRDzg.js",
+    "file": "assets/app-BidMAXWe.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-B28pOWpZ.css",
+    "file": "assets/app-B5fK0Hj9.css",
     "name": "app",
     "names": [
       "app.css"

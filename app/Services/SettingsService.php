@@ -47,7 +47,7 @@ class SettingsService
         'publication_director' => '',
         'hosting_provider' => '',
         'social_facebook' => '',
-        'sap_declaration_number' => '',
+        'whatsapp_number' => '',
     ];
 
     /**
@@ -115,9 +115,63 @@ class SettingsService
      * malentendante — la presbyacousie touche une large part des plus de
      * 65 ans —, c'est le téléphone qui est le canal difficile, pas l'écrit.
      */
-    public function smsLink(): string
+    public function smsLink(?string $body = null): string
     {
-        return 'sms:'.$this->normalizedPhone();
+        // `?&body=` et non `?body=` : la seule forme comprise à la fois par
+        // l'application Messages d'iPhone et par celles d'Android.
+        return 'sms:'.$this->normalizedPhone()
+            .($body === null || $body === '' ? '' : '?&body='.rawurlencode($body));
+    }
+
+    /**
+     * Numéro masqué, à placer dans un attribut `data-` : le script le
+     * reconstitue au clic seulement. Le numéro n'apparaît ainsi jamais en
+     * clair dans la page, ni dans le texte ni dans un lien, là où les robots
+     * collecteurs le cherchent.
+     *
+     * Ce n'est pas un chiffrement : un robot qui exécute le JavaScript et
+     * clique sur les boutons le retrouverait. C'est la grande majorité des
+     * collecteurs, qui ne font que lire le code de la page, qui est écartée.
+     */
+    public function contactKey(string $channel): string
+    {
+        $number = $channel === 'whatsapp' ? $this->whatsappNumber() : $this->normalizedPhone();
+
+        return base64_encode(strrev($number));
+    }
+
+    /**
+     * Le bouton WhatsApp n'apparaît que si un numéro est renseigné : il doit
+     * correspondre à un compte WhatsApp réellement installé.
+     */
+    public function hasWhatsapp(): bool
+    {
+        return $this->whatsappNumber() !== '';
+    }
+
+    /**
+     * Lien « cliquer pour discuter », avec un début de message prérempli.
+     * Il ouvre l'application sur téléphone, et WhatsApp Web sur ordinateur.
+     */
+    public function whatsappLink(?string $text = null): string
+    {
+        return 'https://wa.me/'.$this->whatsappNumber()
+            .($text === null || $text === '' ? '' : '?text='.rawurlencode($text));
+    }
+
+    /**
+     * Numéro au format international sans « + » ni espace : 33612345678.
+     */
+    private function whatsappNumber(): string
+    {
+        $digits = preg_replace('/\D/', '', $this->string('whatsapp_number')) ?? '';
+
+        return match (true) {
+            $digits === '' => '',
+            str_starts_with($digits, '00') => substr($digits, 2),
+            str_starts_with($digits, '0') => '33'.substr($digits, 1),
+            default => $digits,
+        };
     }
 
     /**
@@ -134,16 +188,6 @@ class SettingsService
     public function phoneDisplay(): string
     {
         return $this->string('phone_display') ?: $this->string('phone');
-    }
-
-    /**
-     * L'activité est-elle déclarée services à la personne ?
-     *
-     * Conditionne tout affichage du crédit d'impôt sur le site public.
-     */
-    public function isSapDeclared(): bool
-    {
-        return filled(trim($this->string('sap_declaration_number')));
     }
 
     public function hasPhone(): bool

@@ -212,9 +212,8 @@
                                         {{ $intervention->performed_on->format('d/m/Y') }} — {{ $intervention->formattedAmount() }}
                                     </a>
                                     <x-badge :variant="$intervention->activity->badgeVariant()">
-                                        {{ $intervention->isSap() ? 'SAP' : 'Hors SAP' }}
-                                    </x-badge><br>
-                                    <span class="text-muted">{{ $intervention->activity->label() }}</span>
+                                        {{ $intervention->activity->label() }}
+                                    </x-badge>
                                 </li>
                             @endforeach
                         </ul>

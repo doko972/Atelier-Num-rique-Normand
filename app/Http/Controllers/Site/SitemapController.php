@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Page;
 use App\Models\PracticalGuide;
-use App\Models\ServiceCategory;
 use App\Models\Workshop;
 use Illuminate\Http\Response;
 
@@ -29,17 +28,13 @@ class SitemapController extends Controller
                 ->values()
                 ->all(),
             ['route' => 'quote.create', 'priority' => '0.9', 'frequency' => 'yearly'],
-            ['route' => 'services.index', 'priority' => '0.9', 'frequency' => 'monthly'],
+            ['route' => 'estimate', 'priority' => '0.9', 'frequency' => 'monthly'],
             ['route' => 'workshops.index', 'priority' => '0.9', 'frequency' => 'weekly'],
-            ['route' => 'appointments.create', 'priority' => '0.9', 'frequency' => 'monthly'],
             ['route' => 'resources.index', 'priority' => '0.8', 'frequency' => 'weekly'],
             ['route' => 'pricing', 'priority' => '0.7', 'frequency' => 'monthly'],
-            ['route' => 'partnership.create', 'priority' => '0.8', 'frequency' => 'monthly'],
             ['route' => 'about', 'priority' => '0.6', 'frequency' => 'yearly'],
             ['route' => 'contact.create', 'priority' => '0.8', 'frequency' => 'yearly'],
             ['route' => 'faq', 'priority' => '0.6', 'frequency' => 'monthly'],
-            ['route' => 'procedures', 'priority' => '0.7', 'frequency' => 'monthly'],
-            ['route' => 'security', 'priority' => '0.8', 'frequency' => 'weekly'],
         ] as $entry) {
             $urls->push([
                 'loc' => route($entry['route']),
@@ -48,14 +43,6 @@ class SitemapController extends Controller
                 'priority' => $entry['priority'],
             ]);
         }
-
-        ServiceCategory::query()->published()->ordered()->get()
-            ->each(fn (ServiceCategory $category) => $urls->push([
-                'loc' => route('services.show', $category),
-                'lastmod' => $category->updated_at?->toAtomString(),
-                'changefreq' => 'monthly',
-                'priority' => '0.7',
-            ]));
 
         Workshop::query()->public()->upcoming()->get()
             ->each(fn (Workshop $workshop) => $urls->push([

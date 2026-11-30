@@ -12,9 +12,8 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
- * Les tarifs sont lus par des personnes qui hésitent à décrocher leur
- * téléphone. Une unité ambiguë leur coûte un appel pour demander ce que le
- * prix recouvre — ou, pire, les fait renoncer.
+ * Grille de tarifs professionnelle : main-d'œuvre seule, prix « à partir
+ * de ». Un client qui ne voit aucun prix craint la facture et n'appelle pas.
  */
 class PricingTest extends TestCase
 {
@@ -28,12 +27,21 @@ class PricingTest extends TestCase
     }
 
     #[Test]
-    public function le_tarif_d_atelier_precise_qu_il_est_par_personne(): void
+    public function un_prix_minimum_s_affiche_a_partir_de(): void
     {
-        // « la séance » laissait croire à un forfait pour le groupe entier.
-        $atelier = Pricing::query()->where('slug', 'atelier-collectif')->firstOrFail();
+        $starlink = Pricing::query()->where('slug', 'installation-starlink')->firstOrFail();
 
-        $this->assertStringContainsString('par personne', (string) $atelier->unit);
+        $this->assertSame('à partir de 180 €', str_replace("\u{00A0}", ' ', $starlink->formattedAmount()));
+    }
+
+    #[Test]
+    public function un_prix_rond_s_affiche_sans_centimes_et_un_prix_au_kilometre_avec(): void
+    {
+        $audit = Pricing::query()->where('slug', 'audit-wifi-reseau')->firstOrFail();
+        $travel = Pricing::query()->where('slug', 'deplacement')->firstOrFail();
+
+        $this->assertSame('69 €', str_replace("\u{00A0}", ' ', $audit->formattedAmount()));
+        $this->assertSame('0,60 €', str_replace("\u{00A0}", ' ', $travel->formattedAmount()));
     }
 
     #[Test]
@@ -52,11 +60,15 @@ class PricingTest extends TestCase
     }
 
     #[Test]
-    public function l_unite_est_visible_sur_la_page_des_tarifs(): void
+    public function la_page_des_tarifs_annonce_la_regle_du_materiel_et_de_la_tva(): void
     {
         $this->get('/tarifs')
             ->assertOk()
-            ->assertSee('par personne et par séance', escape: false);
+            ->assertSee('Installation Starlink', escape: false)
+            ->assertSee('prix public', escape: false)
+            ->assertSee('TVA non applicable', escape: false)
+            ->assertDontSee('crédit d’impôt', escape: false)
+            ->assertDontSee('Accompagnement individuel', escape: false);
     }
 
     #[Test]
@@ -64,24 +76,24 @@ class PricingTest extends TestCase
     {
         // Sans cela, un prix corrigé en ligne reviendrait à son ancienne
         // valeur au prochain `db:seed`, sans que personne s'en aperçoive.
-        $atelier = Pricing::query()->where('slug', 'atelier-collectif')->firstOrFail();
+        $starlink = Pricing::query()->where('slug', 'installation-starlink')->firstOrFail();
         $editor = $this->userWithRole(UserRole::Admin);
 
-        $atelier->forceFill(['amount_cents' => 1200, 'updated_by' => $editor->id])->save();
+        $starlink->forceFill(['amount_cents' => 20000, 'updated_by' => $editor->id])->save();
 
         $this->seed(ServiceSeeder::class);
 
-        $this->assertSame(1200, Pricing::query()->where('slug', 'atelier-collectif')->value('amount_cents'));
+        $this->assertSame(20000, Pricing::query()->where('slug', 'installation-starlink')->value('amount_cents'));
     }
 
     #[Test]
     public function un_tarif_jamais_touche_suit_le_catalogue(): void
     {
-        $atelier = Pricing::query()->where('slug', 'atelier-collectif')->firstOrFail();
-        $atelier->forceFill(['amount_cents' => 1200])->save();
+        $starlink = Pricing::query()->where('slug', 'installation-starlink')->firstOrFail();
+        $starlink->forceFill(['amount_cents' => 20000])->save();
 
         $this->seed(ServiceSeeder::class);
 
-        $this->assertSame(1000, Pricing::query()->where('slug', 'atelier-collectif')->value('amount_cents'));
+        $this->assertSame(18000, Pricing::query()->where('slug', 'installation-starlink')->value('amount_cents'));
     }
 }

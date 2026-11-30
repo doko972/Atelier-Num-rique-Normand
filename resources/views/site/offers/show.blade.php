@@ -20,8 +20,12 @@
             <h1>{{ $offer['title'] }}</h1>
             <p>{{ $offer['lead'] }}</p>
 
-            <p class="offer__actions">
+            <p class="offer__actions btn-group">
                 <a class="btn btn--accent btn--lg" href="{{ $quoteUrl }}">{{ __('offers.common.cta_quote') }}</a>
+
+                @if ($estimateUrl)
+                    <a class="btn btn--outline-light btn--lg" href="{{ $estimateUrl }}">{{ __('site.estimate.title') }}</a>
+                @endif
             </p>
         </div>
     </div>
@@ -144,7 +148,7 @@
                     @foreach ($offer['faq'] as $item)
                         <details class="faq__item">
                             <summary class="faq__question">{{ $item['q'] }}</summary>
-                            <p>{{ $item['a'] }}</p>
+                            <div class="faq__answer"><p>{{ $item['a'] }}</p></div>
                         </details>
                     @endforeach
                 </div>
@@ -162,7 +166,7 @@
                 <a class="btn btn--accent btn--lg" href="{{ $quoteUrl }}">{{ __('offers.common.cta_quote') }}</a>
             </p>
 
-            <x-phone-cta :text="__('site.quote.phone_text')" />
+            <x-phone-cta :text="__('site.quote.phone_text')" :subject="$offer['title']" />
         </div>
     </section>
 @endsection

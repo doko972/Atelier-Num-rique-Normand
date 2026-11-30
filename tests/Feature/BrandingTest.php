@@ -114,35 +114,11 @@ class BrandingTest extends TestCase
     #[Test]
     public function les_pages_publiques_affichent_un_logo(): void
     {
-        foreach (['/', '/mes-services', '/contact'] as $uri) {
+        foreach (['/', '/wifi-et-reseau', '/demande-de-devis', '/contact'] as $uri) {
             $this->get($uri)
                 ->assertOk()
                 ->assertSee('class="site-logo', escape: false);
         }
-    }
-
-    #[Test]
-    public function la_plaquette_utilise_la_version_monochrome(): void
-    {
-        // La plaquette est imprimée chez soi, en noir et blanc, par paquets
-        // de vingt : le logo couleur y deviendrait une bouillie de gris.
-        $expected = basename(parse_url(Branding::logo(Branding::MONO_DARK), PHP_URL_PATH));
-
-        $this->get(route('leaflet'))
-            ->assertOk()
-            ->assertSee('images/'.$expected, escape: false);
-    }
-
-    #[Test]
-    public function la_presentation_professionnelle_utilise_la_version_couleur(): void
-    {
-        // Celle-ci part le plus souvent par courriel et se lit à l'écran
-        // avant d'être imprimée, parfois en couleur par la collectivité.
-        $expected = basename(parse_url(Branding::logo(Branding::FULL), PHP_URL_PATH));
-
-        $this->get(route('partnership.brochure'))
-            ->assertOk()
-            ->assertSee('images/'.$expected, escape: false);
     }
 
     #[Test]

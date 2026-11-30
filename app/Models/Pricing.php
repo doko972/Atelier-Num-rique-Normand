@@ -34,6 +34,7 @@ class Pricing extends Model
         'slug',
         'model',
         'amount_cents',
+        'is_starting_price',
         'unit',
         'duration_minutes',
         'description',
@@ -43,7 +44,6 @@ class Pricing extends Model
         'cancellation_policy',
         'is_quote_only',
         'is_highlighted',
-        'sap_eligible',
         'status',
         'position',
     ];
@@ -59,21 +59,8 @@ class Pricing extends Model
             'position' => 'integer',
             'is_quote_only' => 'boolean',
             'is_highlighted' => 'boolean',
-            'sap_eligible' => 'boolean',
+            'is_starting_price' => 'boolean',
         ];
-    }
-
-    /**
-     * Ce que le client paie réellement une fois le crédit d'impôt de 50 %
-     * déduit, ou null si le tarif n'y ouvre pas droit.
-     */
-    public function formattedAmountAfterTaxCredit(): ?string
-    {
-        if (! $this->sap_eligible || $this->is_quote_only || ! $this->amount_cents) {
-            return null;
-        }
-
-        return Number::currency(intdiv($this->amount_cents, 2) / 100, 'EUR', 'fr');
     }
 
     public function slugSourceField(): string
@@ -82,7 +69,8 @@ class Pricing extends Model
     }
 
     /**
-     * Montant formaté en euros, ou mention « Sur devis ».
+     * Montant formaté en euros (« 180 € », « 0,60 € »), précédé de « à
+     * partir de » s'il y a lieu, ou mention « Sur devis ».
      */
     public function formattedAmount(): string
     {
@@ -90,7 +78,17 @@ class Pricing extends Model
             return __('site.pricing.on_quote');
         }
 
-        return Number::currency($this->amount_cents / 100, 'EUR', 'fr');
+        // Pas de « ,00 » sur un prix rond : « 180 € » se lit mieux.
+        $amount = Number::currency(
+            $this->amount_cents / 100,
+            'EUR',
+            'fr',
+            precision: $this->amount_cents % 100 === 0 ? 0 : 2,
+        );
+
+        return $this->is_starting_price
+            ? __('site.pricing.from', ['amount' => $amount])
+            : $amount;
     }
 
     /**

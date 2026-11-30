@@ -152,6 +152,40 @@ class ProfessionalOfferTest extends TestCase
     }
 
     #[Test]
+    public function les_anciennes_adresses_redirigent_definitivement(): void
+    {
+        // Le référencement acquis par l'ancienne activité est reporté sur
+        // les nouvelles pages, et un lien imprimé mène encore quelque part.
+        foreach ([
+            '/mes-services' => '/collectivites/ateliers-numeriques',
+            '/mes-services/premiers-pas-informatique/souris-et-clavier' => '/collectivites/ateliers-numeriques',
+            '/securite-et-arnaques' => '/collectivites/ateliers-numeriques',
+            '/prendre-rendez-vous' => '/demande-de-devis',
+            '/partenariats' => '/collectivites',
+            '/plaquette' => '/',
+        ] as $old => $new) {
+            $this->get($old)->assertStatus(301)->assertRedirect($new);
+        }
+    }
+
+    #[Test]
+    public function le_plan_du_site_ne_contient_plus_les_anciennes_pages(): void
+    {
+        $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertDontSee('/mes-services', escape: false)
+            ->assertDontSee('/prendre-rendez-vous', escape: false);
+    }
+
+    #[Test]
+    public function la_recherche_trouve_les_pages_d_offre(): void
+    {
+        $this->get(route('search', ['q' => 'caméra vêlage']))
+            ->assertOk()
+            ->assertSee('Exploitations agricoles et vidéosurveillance', escape: false);
+    }
+
+    #[Test]
     public function le_plan_du_site_contient_les_pages_d_offre(): void
     {
         $this->get(route('sitemap'))

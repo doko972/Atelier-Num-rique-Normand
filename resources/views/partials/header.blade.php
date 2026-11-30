@@ -52,11 +52,10 @@
             </a>
 
             @if ($settings->hasPhone())
-                <a class="site-header__phone" href="{{ $settings->phoneLink() }}">
+                <x-contact-link channel="tel" class="site-header__phone">
                     <x-icon name="telephone" width="20" height="20" />
-                    <span class="site-header__phone-label">{{ __('site.call.label') }}</span>
-                    <span>{{ $settings->phoneDisplay() }}</span>
-                </a>
+                    <span>{{ __('site.call.me') }}</span>
+                </x-contact-link>
             @endif
 
             {{--
@@ -132,10 +131,10 @@
 
             @if ($settings->hasPhone())
                 <div class="drawer__footer">
-                    <a class="drawer__phone" href="{{ $settings->phoneLink() }}">
+                    <x-contact-link channel="tel" class="drawer__phone">
                         <x-icon name="telephone" width="24" height="24" />
-                        {{ $settings->phoneDisplay() }}
-                    </a>
+                        {{ __('site.call.me') }}
+                    </x-contact-link>
 
                     <p class="drawer__note">
                         @if ($settings->isOpenAt())

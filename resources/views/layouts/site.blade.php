@@ -97,17 +97,31 @@
     @include('partials.footer')
 
     {{--
-        Le numéro est affiché en toutes lettres, et non un simple « Appeler » :
-        l'en-tête défile avec la page, cette barre est donc le seul endroit où
-        le numéro reste visible en permanence sur mobile (codex §35).
+        Barre fixe sur mobile : écrire d'abord, appeler ensuite. Un message
+        avec photos se traite entre deux chantiers ; un appel passé pendant
+        une intervention est un appel manqué. Le numéro en toutes lettres
+        reste dans l'en-tête, le pied de page et chaque bloc de contact.
     --}}
     @if ($settings->hasPhone())
+        @php $prefill = __('site.message.prefill'); @endphp
+
         <div class="call-bar no-print">
-            <a class="call-bar__link" href="{{ $settings->phoneLink() }}">
+            @if ($settings->hasWhatsapp())
+                <x-contact-link channel="whatsapp" :body="$prefill" class="call-bar__link call-bar__link--whatsapp">
+                    <x-icon name="whatsapp" width="24" height="24" />
+                    <span>{{ __('site.message.whatsapp') }}</span>
+                </x-contact-link>
+            @endif
+
+            <x-contact-link channel="sms" :body="$prefill" class="call-bar__link call-bar__link--sms">
+                <x-icon name="discussion" width="24" height="24" />
+                <span>{{ $settings->hasWhatsapp() ? __('site.message.sms') : __('site.message.write') }}</span>
+            </x-contact-link>
+
+            <x-contact-link channel="tel" class="call-bar__link">
                 <x-icon name="telephone" width="24" height="24" />
-                <span class="call-bar__verb">{{ __('site.call.label') }}</span>
-                <span>{{ $settings->phoneDisplay() }}</span>
-            </a>
+                <span>{{ __('site.call.short') }}</span>
+            </x-contact-link>
         </div>
     @endif
 

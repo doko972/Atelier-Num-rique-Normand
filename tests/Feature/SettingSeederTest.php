@@ -113,7 +113,7 @@ class SettingSeederTest extends TestCase
 
         $this->assertStringContainsString('dans la journée', (string) $this->value('closed_message'));
         $this->assertStringContainsString('dans la journée', __('site.contact.sent'));
-        $this->assertStringContainsString('dans la journée', __('site.call.sms_promise'));
+        $this->assertStringContainsString('dans la journée', __('site.call.open'));
     }
 
     #[Test]

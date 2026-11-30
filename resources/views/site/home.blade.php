@@ -42,10 +42,10 @@
                     </a>
 
                     @if ($settings->hasPhone())
-                        <a class="btn btn--outline btn--lg" href="{{ $settings->phoneLink() }}">
+                        <x-contact-link channel="tel" class="btn btn--outline btn--lg">
                             <x-icon name="telephone" class="btn__icon" />
-                            {{ $settings->phoneDisplay() }}
-                        </a>
+                            {{ __('site.call.me') }}
+                        </x-contact-link>
                     @endif
                 </div>
             </div>
@@ -88,6 +88,10 @@
                     </li>
                 @endforeach
             </ul>
+
+            <p class="section__footer">
+                <a class="btn btn--accent btn--lg" href="{{ route('estimate') }}">{{ __('site.estimate.title') }}</a>
+            </p>
         </div>
     </section>
 
@@ -207,10 +211,10 @@
             <p>{{ $settings->string('home_final_cta') }}</p>
 
             @if ($settings->hasPhone())
-                <a class="home-phone" href="{{ $settings->phoneLink() }}">
+                <x-contact-link channel="tel" class="home-phone">
                     <x-icon name="telephone" width="32" height="32" />
-                    {{ $settings->phoneDisplay() }}
-                </a>
+                    {{ __('site.call.me') }}
+                </x-contact-link>
             @endif
 
             <div class="home-cta__actions">

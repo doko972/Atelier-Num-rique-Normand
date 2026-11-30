@@ -9,6 +9,84 @@ Les migrations destructives sont signalées explicitement.
 
 ## [Non publié]
 
+### Ajouté — simulateur de devis « Estimer mon projet »
+
+- Page `/estimer-mon-projet`, trois situations : WiFi maison ou gîte,
+  liaison entre bâtiments, Starlink. Formulaire en GET, utilisable sans
+  JavaScript.
+- WiFi : deux scénarios côte à côte, **câblé** et **sans travaux** (mesh
+  sans fil, adaptateurs sur lignes téléphoniques ou câbles TV existants).
+- Le câblage est estimé selon les **obstacles**, jamais au mètre ; un accès
+  difficile n'est pas chiffré en ligne (« à évaluer à l'audit »). Option
+  « je perce moi-même », avec mise en garde.
+- Matériel tiré du catalogue (prix public, vendeur, lien, date du prix),
+  main-d'œuvre au taux horaire de la grille, forfait Starlink de la grille.
+  Résultat en fourchette, avec mention « estimation indicative ».
+- « Demander l'audit avec cette estimation » préremplit la demande de devis
+  (besoins cochés, estimation recopiée dans le message).
+- Règles réglables dans `config/site.php` (`estimator`).
+- Liens depuis l'accueil, les tarifs et les pages WiFi, liaison et Starlink.
+
+### Ajouté — catalogue du matériel conseillé (base du simulateur de devis)
+
+- *Contenus › Matériel conseillé* : nom, famille, marque et référence, prix
+  public TTC, unité, vendeur, lien d'achat, date de vérification du prix,
+  proposé ou non dans le simulateur. Liens simples, sans affiliation.
+- La date de vérification se met à jour seule quand le prix change.
+- Alerte au tableau de bord pour tout prix non revérifié depuis 90 jours.
+- Règle de dimensionnement `site.estimator.wifi_m2_per_access_point` :
+  une borne WiFi pour 50 m².
+- Migration `2026_11_30_000300_create_materials_table` (non destructive).
+
+### Ajouté — contact par message (WhatsApp et SMS)
+
+- Boutons **WhatsApp** (vert assombri, contraste supérieur à 5:1) et
+  **SMS** avec un début de message prérempli, qui reprend le titre de la
+  page d'offre : le visiteur décrit son besoin et joint des photos.
+- Barre fixe sur téléphone : **WhatsApp · SMS · Appeler**, l'écrit avant
+  l'appel. Raccourci en tête de la demande de devis.
+- Nouveau paramètre `whatsapp_number` : vide, le bouton WhatsApp est masqué.
+- Le site ne promet plus de décrocher : « souvent sur un chantier, je vous
+  rappelle dans la journée ».
+- **Le numéro de téléphone n'est plus écrit en clair** nulle part : ni dans
+  le texte, ni dans les liens `tel:` / `sms:` / `wa.me`, ni dans les données
+  structurées. Les boutons « M'appeler », « SMS » et « WhatsApp » le
+  reconstituent au clic (`resources/js/modules/contact-links.js`) ; sans
+  JavaScript, ils mènent au formulaire de contact. Les mentions légales
+  l'affichent sur demande (bouton « Afficher le numéro »).
+
+### Changé — repositionnement vers le réseau professionnel (étape 2 sur 2)
+
+- **Anciennes pages redirigées en 301** : `/mes-services/*`,
+  `/demarches-en-ligne`, `/securite-et-arnaques` → ateliers numériques des
+  collectivités ; `/prendre-rendez-vous` → demande de devis ;
+  `/partenariats/*` → collectivités ; `/plaquette` → accueil. Contrôleurs,
+  vues, plaquette A5 et présentation imprimable retirés.
+- **Tarifs** : grille professionnelle (audit 69 € / 90 €, Starlink, prises,
+  baie, mesh, caméras, forfait électricien, 55 €/h, déplacement). Nouveau
+  champ « prix à partir de ». Les tarifs pour particuliers sont archivés.
+- **Fin des services à la personne** : éligibilité SAP, numéro de
+  déclaration et règle des 70 / 30 supprimés.
+- **Registre des prestations → suivi du chiffre d'affaires** : natures
+  calquées sur l'offre, seuil de franchise de TVA et plafond micro-entreprise
+  (`config/site.php`, `micro`), alerte à 80 %, ventilation mensuelle et
+  trimestrielle exportable pour la déclaration URSSAF, rendement horaire par
+  nature.
+- **Recherche** : indexe les pages d'offre, n'indexe plus le catalogue pour
+  particuliers ; onze groupes de synonymes métier (mesh, pont radio,
+  Starlink, baie, VLAN, caméra, électricien, mairie, gîte, exploitation…).
+- **Bandeau « Réglages d'affichage »** replié derrière un seul bouton.
+- Pied de page, plan du site et tableau de bord mis à jour.
+
+### Déploiement de l'étape 2
+
+- Migration `2026_11_30_000200_switch_to_professional_pricing` :
+  **destructive** pour la colonne `pricings.sap_eligible` et le paramètre
+  `sap_declaration_number` ; les natures de prestation SAP du registre
+  deviennent « autre ».
+- `db:seed --force` (nouvelle grille, synonymes).
+- Feuilles de style modifiées : téléverser `public/build`.
+
 ### Changé — repositionnement vers le réseau professionnel (étape 1 sur 2)
 
 L'activité quitte l'aide informatique aux particuliers pour le WiFi, le

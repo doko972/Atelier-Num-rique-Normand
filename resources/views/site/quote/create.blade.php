@@ -17,6 +17,16 @@
 
     <section class="section">
         <div class="container container--narrow">
+            {{-- Le formulaire est long sur un téléphone : un message avec
+                 quelques photos en dit souvent autant, en moins de temps. --}}
+            @if (app(\App\Services\SettingsService::class)->hasPhone())
+                <div class="callout" style="margin-bottom: 2rem">
+                    <h2 class="callout__title">{{ __('site.quote.shortcut_title') }}</h2>
+                    <p>{{ __('site.message.intro') }}</p>
+                    <x-message-buttons />
+                </div>
+            @endif
+
             <x-form-errors />
 
             <p class="form__required-note">{{ __('site.common.required_fields') }}</p>
@@ -75,7 +85,7 @@
                                         name="needs[]"
                                         :value="$value"
                                         :label="$label"
-                                        :checked="in_array($value, (array) old('needs', []), true)"
+                                        :checked="in_array($value, (array) old('needs', $prefillNeeds), true)"
                                     />
                                 @endforeach
                             </div>
@@ -103,6 +113,7 @@
                     <x-field
                         name="message"
                         type="textarea"
+                        :value="$prefillMessage"
                         :label="__('site.quote.fields.message')"
                         :help="__('site.quote.fields.message_help')"
                         :rows="6"

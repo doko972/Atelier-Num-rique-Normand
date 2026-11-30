@@ -7,13 +7,21 @@
     Sur mobile, les libellés sont raccourcis visuellement — mais leur partie
     complémentaire reste dans le nom accessible, car elle est masquée par la
     technique « visually-hidden » et non par `display: none`.
+
+    Les réglages sont repliés derrière un seul bouton : déployés en pleine
+    largeur, ils étaient la première chose qu'un visiteur professionnel
+    voyait. `<details>` les déplie sans JavaScript et annonce son état aux
+    lecteurs d'écran.
 --}}
 <noscript>
     <style>.a11y-bar { display: none; }</style>
 </noscript>
 
 <div class="a11y-bar no-print">
-    <div class="a11y-bar__inner">
+    <details class="a11y-bar__inner a11y-bar__details">
+        <summary class="a11y-bar__summary">{{ __('site.a11y.label') }}</summary>
+
+        <div class="a11y-bar__panel">
         <p class="a11y-bar__label" id="a11y-titre">{{ __('site.a11y.label') }}</p>
 
         <div class="a11y-bar__group" role="group" aria-labelledby="a11y-titre">
@@ -39,5 +47,6 @@
                 <span class="visually-hidden">{{ __('site.a11y.text_up') }}</span>
             </button>
         </div>
-    </div>
+        </div>
+    </details>
 </div>

@@ -56,20 +56,27 @@ class SiteSearchTest extends TestCase
     #[Test]
     public function un_synonyme_du_quotidien_trouve_le_vocabulaire_du_site(): void
     {
-        // « mail » n'apparaît pas dans les titres : « adresse électronique » oui.
-        $this->assertContains('Créer et utiliser une adresse électronique', $this->titlesFor('envoyer un mail'));
+        // « répéteur » n'apparaît pas dans le titre : c'est la page sur les
+        // maisons en pierre qui répond à ce problème.
+        $this->assertContains('Maisons en pierre, gîtes et chambres d’hôtes', $this->titlesFor('mon répéteur ne suffit pas'));
     }
 
     #[Test]
     public function le_debut_d_un_mot_suffit(): void
     {
-        $this->assertContains('Reconnaître les arnaques', $this->titlesFor('arnaq'));
+        $this->assertContains('Starlink et secours internet', $this->titlesFor('starl'));
     }
 
     #[Test]
     public function une_faute_de_frappe_est_toleree(): void
     {
-        $this->assertContains('Faire un appel vidéo', $this->titlesFor('apel vidéo'));
+        $this->assertContains('Starlink et secours internet', $this->titlesFor('starlnik'));
+    }
+
+    #[Test]
+    public function le_vocabulaire_des_electriciens_mene_a_leur_page(): void
+    {
+        $this->assertContains('Électriciens et intégrateurs : vous posez, je configure', $this->titlesFor('configurer un switch'));
     }
 
     #[Test]
@@ -81,19 +88,19 @@ class SiteSearchTest extends TestCase
     #[Test]
     public function un_synonyme_ajoute_depuis_le_back_office_sert_aussitot(): void
     {
-        $this->assertNotContains('Faire un appel vidéo', $this->titlesFor('mamie en direct'));
+        $this->assertNotContains('Starlink et secours internet', $this->titlesFor('zorglub orbital'));
 
-        SearchSynonym::create(['label' => 'appel vidéo', 'words' => ['mamie en direct']]);
+        SearchSynonym::create(['label' => 'Starlink', 'words' => ['zorglub orbital']]);
 
-        $this->assertContains('Faire un appel vidéo', $this->titlesFor('mamie en direct'));
+        $this->assertContains('Starlink et secours internet', $this->titlesFor('zorglub orbital'));
     }
 
     #[Test]
     public function la_page_de_recherche_affiche_les_resultats(): void
     {
-        $this->get(route('search', ['q' => 'arnaque sms']))
+        $this->get(route('search', ['q' => 'internet dans la grange']))
             ->assertOk()
-            ->assertSee('Reconnaître les arnaques', escape: false)
+            ->assertSee('Relier les dépendances, ateliers et gîtes', escape: false)
             ->assertSee('noindex', escape: false);
     }
 

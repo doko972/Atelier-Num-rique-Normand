@@ -94,15 +94,17 @@ class ResponsiveNavigationTest extends TestCase
     }
 
     #[Test]
-    public function le_numero_de_telephone_est_visible_en_permanence_sur_mobile(): void
+    public function l_appel_reste_accessible_en_permanence_sur_mobile(): void
     {
         $response = $this->get('/');
 
-        // La barre d'appel est fixée en bas d'écran : contrairement à
-        // l'en-tête, elle ne défile pas avec la page.
+        // La barre est fixée en bas d'écran : contrairement à l'en-tête,
+        // elle ne défile pas avec la page. Le numéro, lui, n'y est jamais
+        // écrit en clair : il est reconstitué au clic.
         $response->assertSee('call-bar', escape: false);
-        $response->assertSee('tel:0612345678', escape: false);
-        $response->assertSee('06 12 34 56 78');
+        $response->assertSee('data-contact="tel"', escape: false);
+        $response->assertDontSee('tel:0612345678', escape: false);
+        $response->assertDontSee('06 12 34 56 78');
     }
 
     #[Test]

@@ -31,7 +31,7 @@
                 ['route' => 'admin.contact-requests.index', 'label' => __('admin.nav.contact_requests'), 'permission' => Permission::ManageContactRequests, 'count' => $counts['contact_requests']],
                 ['route' => 'admin.partnership-requests.index', 'label' => __('admin.nav.partnership_requests'), 'permission' => Permission::ManagePartnershipRequests, 'count' => $counts['partnership_requests']],
                 ['route' => 'admin.interventions.index', 'label' => __('admin.nav.interventions'), 'permission' => Permission::ManageInterventions],
-                ['route' => 'admin.interventions.report', 'label' => __('admin.nav.sap_report'), 'permission' => Permission::ManageInterventions],
+                ['route' => 'admin.interventions.report', 'label' => __('admin.nav.revenue_report'), 'permission' => Permission::ManageInterventions],
             ],
         ],
         'content' => [
@@ -46,6 +46,7 @@
                 ['route' => 'admin.faqs.index', 'label' => __('admin.nav.faqs'), 'permission' => Permission::ManageContent],
                 ['route' => 'admin.testimonials.index', 'label' => __('admin.nav.testimonials'), 'permission' => Permission::ManageContent],
                 ['route' => 'admin.pricings.index', 'label' => __('admin.nav.pricings'), 'permission' => Permission::ManageContent],
+                ['route' => 'admin.materials.index', 'label' => __('admin.nav.materials'), 'permission' => Permission::ManageContent],
                 ['route' => 'admin.official-links.index', 'label' => __('admin.nav.official_links'), 'permission' => Permission::ManageContent],
                 ['route' => 'admin.search-synonyms.index', 'label' => __('admin.nav.search_synonyms'), 'permission' => Permission::ManageContent],
                 ['route' => 'admin.missed-searches.index', 'label' => __('admin.nav.missed_searches'), 'permission' => Permission::ManageContent],

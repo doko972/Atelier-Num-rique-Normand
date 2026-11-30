@@ -55,6 +55,19 @@ class SearchSynonymSeeder extends Seeder
             'clé USB' => ['USB', 'clef USB'],
             'sauvegarder' => ['sauvegarde', 'copie de sécurité', 'perdre mes photos', 'cloud'],
             'tarifs' => ['prix', 'coût', 'combien', 'payer'],
+
+            // -- Activité réseau (novembre 2026) --------------------------------
+            'mesh' => ['maillé', 'répéteur', 'amplificateur WiFi', 'borne', 'point d’accès', 'ne passe pas', 'zone morte'],
+            'pont radio' => ['pont WiFi', 'liaison', 'dépendance', 'grange', 'longère', 'relier', 'autre bâtiment'],
+            'Starlink' => ['satellite', 'parabole', 'antenne', 'zone blanche', 'pas de fibre', 'ADSL lent'],
+            'secours' => ['coupure', 'panne internet', '4G', '5G', 'bascule', 'failover', 'routeur 4G'],
+            'baie de brassage' => ['baie', 'armoire réseau', 'coffret', 'switch', 'commutateur', 'brassage', 'câblage', 'RJ45', 'prise réseau', 'prise ethernet', 'câble ethernet'],
+            'VLAN' => ['réseau séparé', 'réseaux séparés', 'cloisonnement', 'pare-feu', 'firewall', 'VPN', 'accès à distance'],
+            'caméra' => ['vidéosurveillance', 'surveillance', 'NVR', 'enregistreur', 'vêlage', 'vol'],
+            'électricien' => ['électricité', 'artisan', 'sous-traitance', 'intégrateur', 'installateur'],
+            'mairie' => ['commune', 'collectivité', 'salle des fêtes', 'école', 'conseil municipal'],
+            'gîte' => ['chambre d’hôtes', 'location saisonnière', 'vacanciers', 'locataires', 'Airbnb', 'meublé'],
+            'exploitation agricole' => ['ferme', 'agriculteur', 'élevage', 'stabulation', 'robot de traite', 'étable', 'GAEC'],
         ];
     }
 }

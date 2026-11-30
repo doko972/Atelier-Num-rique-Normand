@@ -150,3 +150,75 @@
     font-weight: a.$font-weight-bold;
     min-height: 2.6rem;
 }
+
+// -----------------------------------------------------------------------------
+// Boutons « écrivez-moi » : WhatsApp et SMS
+// -----------------------------------------------------------------------------
+.message-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: a.$space-2xs;
+}
+
+.btn--whatsapp {
+    background-color: var(--color-whatsapp);
+    border-color: var(--color-whatsapp);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-whatsapp-dark);
+        border-color: var(--color-whatsapp-dark);
+        color: #ffffff;
+    }
+}
+
+// Un lien `sms:` n'ouvre rien sur un ordinateur : le bouton n'est proposé
+// que sur les écrans de téléphone et de tablette.
+.btn--sms {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-primary-contrast);
+
+    &:hover:not(:disabled) {
+        background-color: var(--color-primary-dark);
+        border-color: var(--color-primary-dark);
+        color: var(--color-primary-contrast);
+    }
+
+    @include a.from('lg') {
+        display: none;
+    }
+}
+
+// Bouton qui se présente comme un lien (« Afficher le numéro ») : c'est une
+// action sur la page, pas une navigation, d'où un vrai <button>.
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-link, var(--color-primary));
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+        @include a.focus-ring;
+    }
+}
+
+// Bouton secondaire posé sur un bandeau foncé (en-tête des pages d'offre).
+.btn--outline-light {
+    background-color: transparent;
+    border-color: #ffffff;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: #ffffff;
+        color: #ffffff;
+    }
+}

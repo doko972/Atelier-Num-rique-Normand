@@ -106,11 +106,12 @@ final class FrenchFormat
     }
 
     /**
-     * Montant en centimes, affiché en euros : « 1 234,50 € ».
+     * Montant en centimes, affiché en euros : « 1 234,50 € », ou « 385 € »
+     * quand il tombe rond : les « ,00 » alourdissent la lecture.
      */
     public static function money(int $cents): string
     {
-        return Number::currency($cents / 100, 'EUR', 'fr');
+        return Number::currency($cents / 100, 'EUR', 'fr', precision: $cents % 100 === 0 ? 0 : 2);
     }
 
     /**

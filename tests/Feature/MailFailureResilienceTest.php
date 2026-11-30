@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use App\Enums\AppointmentType;
 use App\Enums\ContactPreference;
 use App\Models\ContactRequest;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -79,22 +78,21 @@ class MailFailureResilienceTest extends TestCase
     }
 
     #[Test]
-    public function la_demande_de_rendez_vous_aboutit_malgre_la_panne(): void
+    public function la_demande_de_devis_aboutit_malgre_la_panne(): void
     {
         $this->breakMailServer();
 
-        $this->post('/prendre-rendez-vous', [
+        $this->post('/demande-de-devis', [
             ...$this->antiSpamFields(),
-            'first_name' => 'Odette',
-            'last_name' => 'Lemarchand',
+            'organisation_type' => 'gite',
+            'contact_name' => 'Odette Lemarchand',
             'phone' => '06 55 44 33 22',
-            'type' => AppointmentType::Home->value,
-            'need_description' => 'Je dois faire ma déclaration de revenus en ligne.',
-            'contact_preference' => ContactPreference::Phone->value,
+            'needs' => ['wifi_audit'],
+            'message' => 'Le WiFi ne passe pas à l’étage du gîte.',
             'consent' => '1',
         ])->assertSessionHasNoErrors();
 
-        $this->assertDatabaseCount('appointments', 1);
+        $this->assertDatabaseCount('partnership_requests', 1);
     }
 
     #[Test]

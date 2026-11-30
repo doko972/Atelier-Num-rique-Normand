@@ -10,7 +10,6 @@ use App\Models\Faq;
 use App\Models\Page;
 use App\Models\PracticalGuide;
 use App\Models\Service;
-use App\Models\ServiceCategory;
 use App\Models\Workshop;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -33,20 +32,6 @@ class AiLiteracyTest extends TestCase
         parent::setUp();
 
         $this->seed(DatabaseSeeder::class);
-    }
-
-    #[Test]
-    public function la_famille_de_services_est_publiee(): void
-    {
-        $category = ServiceCategory::query()
-            ->where('slug', 'intelligence-artificielle')
-            ->firstOrFail();
-
-        $this->assertTrue($category->status->isPublic());
-
-        $this->get(route('services.show', $category))
-            ->assertOk()
-            ->assertSee('Intelligence artificielle');
     }
 
     #[Test]

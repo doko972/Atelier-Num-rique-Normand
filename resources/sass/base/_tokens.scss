@@ -18,6 +18,11 @@
     --color-secondary-contrast: #{a.$color-secondary-contrast};
 
     --color-accent: #{a.$color-accent};
+
+    // Vert WhatsApp assombri : le vert officiel (#25d366) n'atteint que 2:1
+    // avec du texte blanc ; celui-ci dépasse 5:1 et reste reconnaissable.
+    --color-whatsapp: #12803f;
+    --color-whatsapp-dark: #0b5e2d;
     --color-accent-strong: #{a.$color-accent-strong};
     --color-accent-darker: #{a.$color-accent-darker};
     --color-accent-light: #{a.$color-accent-light};
@@ -72,6 +77,8 @@
     --color-secondary-light: #ffffff;
 
     --color-accent: #8a3d00;
+    --color-whatsapp: #0b5e2d;
+    --color-whatsapp-dark: #073d1d;
     --color-accent-strong: #8a3d00;
     --color-accent-darker: #5e2900;
     --color-accent-light: #ffffff;

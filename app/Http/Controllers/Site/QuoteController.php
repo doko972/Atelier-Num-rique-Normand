@@ -26,7 +26,15 @@ class QuoteController extends Controller
     {
         $profile = $request->query('profil');
 
+        // Arrivée depuis le simulateur : besoins cochés et estimation
+        // recopiée dans le message, que le client peut compléter.
+        $estimate = $request->query('estimation') ? $request->session()->get('estimate') : null;
+
         return view('site.quote.create', [
+            'prefillNeeds' => $estimate['needs'] ?? [],
+            'prefillMessage' => isset($estimate['summary'])
+                ? __('site.estimate.quote_intro')."\n\n".$estimate['summary']
+                : null,
             'profiles' => PartnerType::quoteOptions(),
             'needs' => StoreQuoteRequest::needOptions(),
             'municipalities' => Municipality::query()->covered()->ordered()->get(),

@@ -46,8 +46,7 @@
                 name="activity"
                 type="select"
                 :label="__('admin.interventions.fields.activity')"
-                :help="__('admin.interventions.fields.activity_help')"
-                :options="\App\Enums\InterventionActivity::groupedOptions()"
+                :options="\App\Enums\InterventionActivity::options()"
                 :value="$intervention->activity?->value"
                 required
             />

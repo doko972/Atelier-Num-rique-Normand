@@ -1,5 +1,11 @@
 # Tarifs et services à la personne
 
+> **Obsolète depuis le 30 novembre 2026.** L'activité a quitté l'aide aux
+> particuliers pour le réseau professionnel : plus de déclaration SAP, plus
+> de crédit d'impôt, plus de règle des 70 / 30. La grille actuelle et son
+> raisonnement sont dans [tarifs-professionnels.md](tarifs-professionnels.md).
+> Cette note est conservée pour l'historique.
+
 Note de travail sur la construction des tarifs et sur le régime des services
 à la personne (SAP). Elle explique **pourquoi** les prix sont ce qu'ils sont,
 afin qu'on ne les révise pas sans refaire le raisonnement.

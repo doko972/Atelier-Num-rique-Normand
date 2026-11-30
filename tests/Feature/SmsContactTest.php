@@ -4,19 +4,21 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\Site\OfferController;
+use App\Models\PracticalGuide;
 use App\Services\SettingsService;
-use Database\Seeders\SettingSeeder;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
- * Le SMS est proposé à côté de l'appel.
+ * Le numéro de téléphone n'est jamais écrit en clair dans les pages.
  *
- * Ce n'est pas un confort : la presbyacousie touche une large part des plus
- * de 65 ans, et pour ces personnes le téléphone est le canal difficile, pas
- * l'écrit. Sans alternative écrite, elles n'ont aucun moyen de joindre le
- * service en dehors du formulaire.
+ * Ni dans le texte, ni dans un lien `tel:` ou `sms:`, ni dans les données
+ * structurées : c'est là que les robots collecteurs le cherchent. Les
+ * boutons le reconstituent au clic, et mènent au formulaire de contact sans
+ * JavaScript.
  */
 class SmsContactTest extends TestCase
 {
@@ -26,53 +28,74 @@ class SmsContactTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(SettingSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function publicPages(): array
+    {
+        return [
+            '/',
+            '/contact',
+            '/demande-de-devis',
+            '/tarifs',
+            '/a-propos',
+            '/mentions-legales',
+            '/questions-frequentes',
+            OfferController::url('wifi_starlink'),
+            OfferController::url('electricians'),
+            route('resources.guide.print', PracticalGuide::query()->published()->firstOrFail()),
+        ];
     }
 
     #[Test]
-    public function le_lien_sms_reprend_le_numero_sans_separateur(): void
+    public function le_numero_n_apparait_dans_aucune_page(): void
     {
-        $settings = app(SettingsService::class);
+        foreach ($this->publicPages() as $uri) {
+            $content = $this->get($uri)->assertOk()->getContent();
 
-        $this->assertSame('sms:0616602898', $settings->smsLink());
-        $this->assertSame('tel:0616602898', $settings->phoneLink());
+            foreach (['0616602898', '06 16 60 28 98', '06.16.60.28.98', '33616602898', 'tel:0', 'sms:0'] as $form) {
+                $this->assertStringNotContainsString($form, $content, "Le numéro apparaît sur {$uri} ({$form}).");
+            }
+        }
     }
 
     #[Test]
-    public function il_est_propose_a_cote_du_formulaire_de_contact(): void
+    public function les_boutons_reconstituent_le_bon_numero(): void
     {
+        $key = app(SettingsService::class)->contactKey('tel');
+
+        // Même décodage que le script : base 64, puis chiffres remis à l'endroit.
+        $this->assertSame('0616602898', strrev(base64_decode($key)));
+
         $this->get('/contact')
-            ->assertOk()
-            ->assertSee('sms:0616602898', escape: false);
+            ->assertSee('data-contact-key="'.$key.'"', escape: false);
     }
 
     #[Test]
-    public function il_est_propose_a_cote_de_la_demande_de_rendez_vous(): void
+    public function sans_javascript_les_boutons_menent_au_formulaire_de_contact(): void
     {
-        $this->get('/prendre-rendez-vous')
-            ->assertOk()
-            ->assertSee('sms:0616602898', escape: false);
+        $this->get('/')
+            ->assertSee('href="'.route('contact.create').'"', escape: false)
+            ->assertSee('data-contact="tel"', escape: false);
     }
 
     #[Test]
-    public function le_numero_reste_lisible_en_toutes_lettres(): void
+    public function l_appel_et_l_ecrit_sont_proposes_a_cote_des_formulaires(): void
     {
-        // Un lien `sms:` n'ouvre rien sur un ordinateur de bureau. Le numéro
-        // doit rester recopiable à la main.
-        $this->get('/contact')->assertSee('06 16 60 28 98');
+        foreach (['/contact', '/demande-de-devis'] as $uri) {
+            $this->get($uri)
+                ->assertOk()
+                ->assertSee('data-contact="tel"', escape: false)
+                ->assertSee('data-contact="sms"', escape: false);
+        }
     }
 
     #[Test]
-    public function l_appel_reste_propose_en_premier(): void
+    public function les_donnees_structurees_ne_publient_pas_le_numero(): void
     {
-        // Le SMS ne doit pas prendre la place du téléphone : la plupart des
-        // personnes accompagnées le trouvent plus simple que l'écrit.
-        $contenu = $this->get('/contact')->getContent();
-
-        $this->assertLessThan(
-            strpos($contenu, 'sms:0616602898'),
-            strpos($contenu, 'tel:0616602898'),
-            'Le lien d’appel doit précéder le lien SMS.',
-        );
+        $this->get('/')->assertDontSee('"telephone"', escape: false);
     }
 }

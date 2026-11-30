@@ -104,4 +104,66 @@ return [
         'public' => 12,
         'admin' => 25,
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Seuils de la micro-entreprise (prestations de services)
+    |--------------------------------------------------------------------------
+    |
+    | En centimes. Revalorisés régulièrement par la loi de finances : à
+    | vérifier chaque mois de janvier, avec le comptable ou sur
+    | entreprendre.service-public.fr. Le registre des prestations s'en sert
+    | pour prévenir avant qu'un seuil soit franchi.
+    |
+    */
+    /*
+    |--------------------------------------------------------------------------
+    | Simulateur de devis : règles de dimensionnement
+    |--------------------------------------------------------------------------
+    |
+    | Règles de terrain, à ajuster avec l'expérience des chantiers. Le
+    | simulateur ne donne qu'une fourchette : l'audit sur place tranche.
+    |
+    */
+    'estimator' => [
+        // Une borne WiFi intérieure couvre environ 50 m² (murs ordinaires).
+        'wifi_m2_per_access_point' => 50,
+        // Murs en pierre épais : la couverture d'une borne chute.
+        // Proposition de départ, à valider sur les chantiers.
+        'wifi_m2_per_access_point_thick_walls' => 35,
+
+        // Temps de main-d'œuvre, en minutes.
+        'access_point_minutes' => 45,     // pose et configuration d'une borne
+        'mesh_node_minutes' => 30,        // mise en place d'un module sans fil
+        'line_adapter_minutes' => 30,     // paire d'adaptateurs sur ligne existante
+        'network_setup_minutes' => 60,    // réseau invités, nom unique, tests
+
+        // Câblage, en heures par borne à relier. Le temps dépend des
+        // obstacles, pas de la longueur : 20 m peuvent prendre une journée
+        // derrière un mur de 60 cm, et 40 m une heure dans des combles
+        // dégagés. Un accès difficile n'est pas chiffré en ligne.
+        'cabling_hours' => [
+            'easy' => [0.5, 1.5],    // combles, sous-sol ou gaines accessibles
+            'medium' => [1.0, 3.0],  // passages à créer dans des cloisons
+        ],
+
+        'radio_bridge_hours' => [2.0, 4.0],
+        'starlink_extra_hours' => [
+            'facade' => [0.0, 1.0],
+            'roof' => [1.0, 2.0],
+            'mast' => [1.0, 3.0],
+        ],
+        'failover_hours' => [1.0, 2.0],
+    ],
+
+    'micro' => [
+        // Franchise en base de TVA : au-delà, la TVA est due l'année suivante.
+        'vat_threshold_cents' => (int) env('MICRO_VAT_THRESHOLD_CENTS', 3_750_000),
+        // Seuil majoré : au-delà, la TVA est due dès le jour du dépassement.
+        'vat_increased_threshold_cents' => (int) env('MICRO_VAT_INCREASED_THRESHOLD_CENTS', 4_125_000),
+        // Plafond de chiffre d'affaires du régime micro pour les services.
+        'revenue_ceiling_cents' => (int) env('MICRO_REVENUE_CEILING_CENTS', 8_360_000),
+        // Part d'un seuil à partir de laquelle le registre avertit.
+        'warning_percent' => 80,
+    ],
 ];

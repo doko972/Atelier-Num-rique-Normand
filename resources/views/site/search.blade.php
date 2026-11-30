@@ -67,10 +67,10 @@
                     <div>
                         <h2>{{ __('site.search.browse_title') }}</h2>
                         <ul class="search-examples" role="list">
-                            <li><a href="{{ route('services.index') }}">{{ __('site.nav.services') }}</a></li>
-                            <li><a href="{{ route('procedures') }}">{{ __('site.nav.procedures') }}</a></li>
-                            <li><a href="{{ route('security') }}">{{ __('site.nav.security') }}</a></li>
-                            <li><a href="{{ route('resources.index') }}">{{ __('site.nav.resources') }}</a></li>
+                            <li><a href="{{ route('offers.wifi') }}">{{ __('site.nav.wifi') }}</a></li>
+                            <li><a href="{{ route('offers.electricians') }}">{{ __('site.nav.electricians') }}</a></li>
+                            <li><a href="{{ route('offers.collectivites') }}">{{ __('site.nav.collectivites') }}</a></li>
+                            <li><a href="{{ route('pricing') }}">{{ __('site.nav.pricing') }}</a></li>
                             <li><a href="{{ route('workshops.index') }}">{{ __('site.nav.workshops') }}</a></li>
                             <li><a href="{{ route('faq') }}">{{ __('site.nav.faq') }}</a></li>
                         </ul>

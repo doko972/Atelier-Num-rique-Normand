@@ -51,7 +51,16 @@
 
                 @if ($settings->hasPhone())
                     <dt>Téléphone</dt>
-                    <dd><a href="{{ $settings->phoneLink() }}">{{ $settings->phoneDisplay() }}</a></dd>
+                    {{-- Obligatoire (article 6 de la LCEN), mais affiché à la
+                         demande : un clic, que les robots collecteurs ne font
+                         pas. Sans JavaScript, le formulaire de contact reste
+                         proposé. --}}
+                    <dd>
+                        <button type="button" class="link-button" data-contact-reveal="{{ $settings->contactKey('tel') }}">
+                            {{ __('site.call.reveal') }}
+                        </button>
+                        <noscript><a href="{{ route('contact.create') }}">{{ __('site.call.reveal_fallback') }}</a></noscript>
+                    </dd>
                 @endif
 
                 @if ($settings->string('email'))

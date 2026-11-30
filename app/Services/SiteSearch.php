@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\WorkshopStatus;
+use App\Http\Controllers\Site\OfferController;
 use App\Models\Article;
 use App\Models\Faq;
 use App\Models\MissedSearch;
 use App\Models\Page;
 use App\Models\PracticalGuide;
 use App\Models\SearchSynonym;
-use App\Models\Service;
 use App\Models\Workshop;
 use App\Support\SearchText;
 use Illuminate\Support\Collection;
@@ -295,20 +295,23 @@ class SiteSearch
             ));
         }
 
-        Service::query()
-            ->published()
-            ->whereHas('category', fn ($query) => $query->published())
-            ->with('category')
-            ->get()
-            ->each(fn (Service $service) => $documents->push($this->document(
-                'service',
-                $service->title,
-                $service->summary,
-                route('services.detail', [$service->category, $service]),
-                $service->category->name,
-                $service->description,
-                implode(' ', $service->learning_points ?? []),
-            )));
+        // Pages d'offre : situations, prestations, prix et questions sont
+        // tous cherchables, pour qu'« pont wifi » ou « vêlage » y mènent.
+        foreach (array_keys(OfferController::ROUTES) as $page) {
+            $offer = __("offers.pages.{$page}");
+
+            $documents->push($this->document(
+                'offer',
+                $offer['title'],
+                $offer['card'] ?? $offer['lead'],
+                OfferController::url($page),
+                $offer['lead'],
+                implode(' ', $offer['situations'] ?? []),
+                implode(' ', $offer['includes'] ?? []),
+                collect($offer['prices'] ?? [])->map(fn (array $price): string => $price['label'])->implode(' '),
+                collect($offer['faq'] ?? [])->map(fn (array $item): string => "{$item['q']} {$item['a']}")->implode(' '),
+            ));
+        }
 
         PracticalGuide::query()
             ->published()
@@ -361,8 +364,6 @@ class SiteSearch
 
         $pageRoutes = [
             Page::KEY_ABOUT => 'about',
-            Page::KEY_ONLINE_PROCEDURES => 'procedures',
-            Page::KEY_SECURITY => 'security',
         ];
 
         Page::query()

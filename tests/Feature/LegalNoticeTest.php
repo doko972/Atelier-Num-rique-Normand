@@ -39,7 +39,10 @@ class LegalNoticeTest extends TestCase
         $response->assertSee('939 474 755 00013');
         $response->assertSee('3 route de Vassy');
         $response->assertSee('14110 Condé-en-Normandie', escape: false);
-        $response->assertSee('06 16 60 28 98');
+        // Le numéro, obligatoire, s'affiche à la demande : un clic que les
+        // robots collecteurs ne font pas.
+        $response->assertSee('data-contact-reveal', escape: false);
+        $response->assertDontSee('06 16 60 28 98');
     }
 
     #[Test]

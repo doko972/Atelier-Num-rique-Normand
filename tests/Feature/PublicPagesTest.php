@@ -31,16 +31,16 @@ class PublicPagesTest extends TestCase
     {
         return [
             'accueil' => ['/'],
-            'services' => ['/mes-services'],
+            'wifi et réseau' => ['/wifi-et-reseau'],
+            'électriciens' => ['/electriciens-et-integrateurs'],
+            'collectivités' => ['/collectivites'],
+            'ateliers numériques' => ['/collectivites/ateliers-numeriques'],
+            'demande de devis' => ['/demande-de-devis'],
             'ateliers' => ['/ateliers'],
-            'prise de rendez-vous' => ['/prendre-rendez-vous'],
             'contact' => ['/contact'],
-            'partenariats' => ['/partenariats'],
             'conseils pratiques' => ['/conseils-pratiques'],
             'tarifs' => ['/tarifs'],
             'à propos' => ['/a-propos'],
-            'démarches en ligne' => ['/demarches-en-ligne'],
-            'sécurité et arnaques' => ['/securite-et-arnaques'],
             'questions fréquentes' => ['/questions-frequentes'],
             'mentions légales' => ['/mentions-legales'],
             'confidentialité' => ['/politique-de-confidentialite'],
@@ -80,7 +80,7 @@ class PublicPagesTest extends TestCase
     #[Test]
     public function les_pages_internes_affichent_un_fil_d_ariane(): void
     {
-        $this->get('/mes-services')
+        $this->get('/wifi-et-reseau')
             ->assertOk()
             ->assertSee('Vous êtes ici');
     }

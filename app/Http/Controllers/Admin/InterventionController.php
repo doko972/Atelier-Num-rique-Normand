@@ -8,7 +8,7 @@ use App\Enums\InterventionActivity;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\Intervention;
-use App\Services\SapComplianceService;
+use App\Services\RevenueService;
 use App\Support\CsvExporter;
 use App\Support\FrenchFormat;
 use Illuminate\Contracts\View\View;
@@ -19,16 +19,16 @@ use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Registre des prestations réalisées et bilan SAP / hors SAP.
+ * Registre des prestations réalisées et suivi du chiffre d'affaires.
  *
- * Le registre est la comptabilité séparée qu'exige la dispense d'exclusivité
- * SAP ; le bilan en tire la répartition 70 / 30 et les chiffres des états
- * d'activité trimestriels.
+ * Le registre fournit les montants à déclarer à l'URSSAF et prévient avant
+ * que le chiffre d'affaires franchisse le seuil de TVA ou le plafond de la
+ * micro-entreprise.
  */
 class InterventionController extends Controller
 {
     public function __construct(
-        protected SapComplianceService $sap,
+        protected RevenueService $revenue,
     ) {}
 
     public function index(Request $request): View
@@ -47,13 +47,13 @@ class InterventionController extends Controller
                 ->withQueryString(),
             'filters' => $filters,
             'year' => $year,
-            'years' => $this->sap->availableYears(),
-            'summary' => $this->sap->yearSummary($year),
+            'years' => $this->revenue->availableYears(),
+            'summary' => $this->revenue->yearSummary($year),
         ]);
     }
 
     /**
-     * Bilan annuel et chiffres trimestriels.
+     * Chiffre d'affaires de l'année : seuils, mois, trimestres, natures.
      */
     public function report(Request $request): View
     {
@@ -63,9 +63,11 @@ class InterventionController extends Controller
 
         return view('admin.interventions.report', [
             'year' => $year,
-            'years' => $this->sap->availableYears(),
-            'summary' => $this->sap->yearSummary($year),
-            'quarters' => $this->sap->quarterlyBreakdown($year),
+            'years' => $this->revenue->availableYears(),
+            'summary' => $this->revenue->yearSummary($year),
+            'months' => $this->revenue->monthlyBreakdown($year),
+            'quarters' => $this->revenue->quarterlyBreakdown($year),
+            'activities' => $this->revenue->byActivity($year),
         ]);
     }
 
@@ -76,7 +78,7 @@ class InterventionController extends Controller
         $intervention = new Intervention([
             'performed_on' => today(),
             'duration_minutes' => 60,
-            'activity' => InterventionActivity::HomeTraining,
+            'activity' => InterventionActivity::Audit,
         ]);
 
         // Prestation issue d'une demande de rendez-vous : on reprend ce qui
@@ -90,7 +92,6 @@ class InterventionController extends Controller
                 'appointment_id' => $appointment->id,
                 'client_name' => $appointment->isAnonymised() ? null : $appointment->fullName(),
                 'performed_on' => $appointment->scheduled_for ?? today(),
-                'activity' => InterventionActivity::suggestedFor($appointment->type),
             ]);
         }
 
@@ -168,19 +169,12 @@ class InterventionController extends Controller
 
         return CsvExporter::stream(
             CsvExporter::filename("prestations-{$year}"),
-            [
-                'Référence', 'Date', 'Nature', 'Services à la personne', 'Activité SAP',
-                'Client', 'Durée (heures)', 'Montant (€)', 'N° de facture', 'Rendez-vous',
-            ],
+            ['Référence', 'Date', 'Nature', 'Client', 'Durée (heures)', 'Montant (€)', 'N° de facture', 'Rendez-vous'],
             $this->filteredQuery($filters, $year)->with('appointment')->orderBy('performed_on'),
             fn (Intervention $intervention): array => [
                 $intervention->reference,
                 $intervention->performed_on->format('d/m/Y'),
                 $intervention->activity->label(),
-                $intervention->isSap() ? 'oui' : 'non',
-                $intervention->activity->sapGroup() === null
-                    ? ''
-                    : __('admin.interventions.groups.'.$intervention->activity->sapGroup()),
                 $intervention->client_name,
                 number_format($intervention->duration_minutes / 60, 2, ',', ''),
                 FrenchFormat::decimal($intervention->amount_cents),
@@ -191,42 +185,41 @@ class InterventionController extends Controller
     }
 
     /**
-     * Chiffres trimestriels, dans l'ordre où les demande l'état d'activité.
+     * Chiffre d'affaires mois par mois, avec le total de chaque trimestre :
+     * de quoi remplir la déclaration URSSAF, mensuelle ou trimestrielle.
      */
     public function exportReport(Request $request): StreamedResponse
     {
         $this->authorize('export', Intervention::class);
 
         $year = $this->validatedYear($request);
-        $rows = [];
+        $months = $this->revenue->monthlyBreakdown($year);
+        $quarters = $this->revenue->quarterlyBreakdown($year);
         $hours = fn (int $minutes): string => number_format($minutes / 60, 2, ',', '');
+        $rows = [];
 
-        foreach ($this->sap->quarterlyBreakdown($year) as $quarter => $data) {
+        foreach ($months as $month => $totals) {
             $rows[] = [
-                "T{$quarter} {$year}",
-                $hours($data['groups'][InterventionActivity::GROUP_IT]['minutes']),
-                FrenchFormat::decimal($data['groups'][InterventionActivity::GROUP_IT]['cents']),
-                $data['groups'][InterventionActivity::GROUP_IT]['clients'],
-                $hours($data['groups'][InterventionActivity::GROUP_ADMINISTRATIVE]['minutes']),
-                FrenchFormat::decimal($data['groups'][InterventionActivity::GROUP_ADMINISTRATIVE]['cents']),
-                $data['groups'][InterventionActivity::GROUP_ADMINISTRATIVE]['clients'],
-                $hours($data['sap_minutes']),
-                FrenchFormat::decimal($data['sap_cents']),
-                $data['sap_clients'],
-                $hours($data['other_minutes']),
-                FrenchFormat::decimal($data['other_cents']),
+                ucfirst(now()->setDate($year, $month, 1)->locale('fr')->isoFormat('MMMM YYYY')),
+                FrenchFormat::decimal($totals['cents']),
+                $hours($totals['minutes']),
+                $totals['count'],
             ];
+
+            if ($month % 3 === 0) {
+                $quarter = $quarters[intdiv($month, 3)];
+                $rows[] = [
+                    'Total T'.intdiv($month, 3)." {$year}",
+                    FrenchFormat::decimal($quarter['cents']),
+                    $hours($quarter['minutes']),
+                    $quarter['count'],
+                ];
+            }
         }
 
         return CsvExporter::streamRows(
-            CsvExporter::filename("bilan-sap-{$year}"),
-            [
-                'Trimestre',
-                'Assistance informatique — heures', 'Assistance informatique — CA (€)', 'Assistance informatique — clients',
-                'Assistance administrative — heures', 'Assistance administrative — CA (€)', 'Assistance administrative — clients',
-                'Total SAP — heures', 'Total SAP — CA (€)', 'Total SAP — clients particuliers',
-                'Hors SAP — heures', 'Hors SAP — CA (€)',
-            ],
+            CsvExporter::filename("chiffre-affaires-{$year}"),
+            ['Période', 'Chiffre d’affaires (€)', 'Heures', 'Prestations'],
             $rows,
         );
     }
@@ -301,7 +294,7 @@ class InterventionController extends Controller
     {
         return $request->validate([
             'annee' => ['nullable', 'integer', 'between:2000,2100'],
-            'nature' => ['nullable', 'in:sap,hors_sap'],
+            'nature' => ['nullable', Rule::enum(InterventionActivity::class)],
             'recherche' => ['nullable', 'string', 'max:100'],
             'corbeille' => ['nullable', 'boolean'],
         ]);
@@ -323,7 +316,7 @@ class InterventionController extends Controller
         return Intervention::query()
             ->inYear($year)
             ->when($filters['corbeille'] ?? false, fn (Builder $query) => $query->onlyTrashed())
-            ->when($filters['nature'] ?? null, fn (Builder $query, string $nature) => $query->sap($nature === 'sap'))
+            ->when($filters['nature'] ?? null, fn (Builder $query, string $nature) => $query->where('activity', $nature))
             ->when($filters['recherche'] ?? null, function (Builder $query, string $terms): void {
                 $query->where(function (Builder $query) use ($terms): void {
                     $query->where('reference', 'like', "%{$terms}%")

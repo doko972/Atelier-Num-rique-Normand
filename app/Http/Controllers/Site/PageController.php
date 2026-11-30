@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\AccessibilityReport;
 use App\Models\Faq;
-use App\Models\OfficialLink;
 use App\Models\Page;
 use App\Models\Pricing;
 use App\Models\Testimonial;
@@ -94,58 +93,10 @@ class PageController extends Controller
         ]);
     }
 
-    /**
-     * Page « Démarches en ligne » : cadre de l'accompagnement et limites.
-     */
-    public function onlineProcedures(): View
-    {
-        $page = Page::findByKey(Page::KEY_ONLINE_PROCEDURES);
-
-        abort_if($page === null || ! $page->status->isPublic(), 404);
-
-        return view('site.pages.procedures', [
-            'page' => $page,
-            'links' => OfficialLink::query()
-                ->published()
-                ->where('category', OfficialLink::CATEGORY_PROCEDURES)
-                ->ordered()
-                ->get(),
-        ]);
-    }
-
-    /**
-     * Page « Sécurité et arnaques ».
-     */
-    public function security(): View
-    {
-        $page = Page::findByKey(Page::KEY_SECURITY);
-
-        abort_if($page === null || ! $page->status->isPublic(), 404);
-
-        return view('site.pages.security', [
-            'page' => $page,
-            'links' => OfficialLink::query()
-                ->published()
-                ->where('category', OfficialLink::CATEGORY_SECURITY)
-                ->ordered()
-                ->get(),
-            'faqs' => Faq::query()
-                ->published()
-                ->where('category', 'securite')
-                ->ordered()
-                ->get(),
-        ]);
-    }
-
-    public function pricing(SettingsService $settings): View
+    public function pricing(): View
     {
         return view('site.pages.pricing', [
             'pricings' => Pricing::query()->published()->ordered()->get(),
-            // Aucun avantage fiscal n'est annoncé tant que la déclaration SAP
-            // n'est pas obtenue.
-            'sapNumber' => $settings->isSapDeclared()
-                ? trim($settings->string('sap_declaration_number'))
-                : null,
         ]);
     }
 

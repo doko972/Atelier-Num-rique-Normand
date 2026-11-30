@@ -30,7 +30,7 @@ class PricingController extends AbstractResourceController
             'title' => 'Tarifs',
             'singular' => 'le tarif',
             'plural' => 'tarifs',
-            'intro' => 'Indiquez toujours ce qui est inclus, la durée et les éventuels frais de déplacement. N’écrivez aucun avantage fiscal dans les textes : le crédit d’impôt s’affiche seul sur les tarifs éligibles SAP, une fois la déclaration obtenue.',
+            'intro' => 'Indiquez toujours ce qui est inclus et ce qui ne l’est pas (matériel, nacelle, câbles longs). Un prix « à partir de » rassure plus qu’un « sur devis ».',
         ];
     }
 
@@ -56,8 +56,8 @@ class PricingController extends AbstractResourceController
             Field::textarea('cancellation_policy', 'Conditions d’annulation', ['nullable', 'string', 'max:600']),
             Field::boolean('is_quote_only', 'Uniquement sur devis'),
             Field::boolean('is_highlighted', 'Mettre en avant'),
-            Field::boolean('sap_eligible', 'Éligible aux services à la personne',
-                'Uniquement pour une prestation réalisée au domicile d’un particulier. Le crédit d’impôt ne s’affiche sur le site qu’une fois le numéro de déclaration SAP renseigné dans les paramètres.')
+            Field::boolean('is_starting_price', 'Prix « à partir de »',
+                'Le montant est un minimum : il s’affiche « à partir de 180 € ».')
                 ->listed(),
             Field::select('status', 'Statut', ContentStatus::options())->listed(),
             Field::number('position', 'Ordre d’affichage')->listed(),

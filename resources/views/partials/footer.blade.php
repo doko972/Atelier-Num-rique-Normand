@@ -19,9 +19,9 @@
             <h2>{{ __('site.footer.contact_title') }}</h2>
 
             @if ($settings->hasPhone())
-                <a class="site-footer__phone" href="{{ $settings->phoneLink() }}">
-                    {{ $settings->phoneDisplay() }}
-                </a>
+                <x-contact-link channel="tel" class="site-footer__phone">
+                    {{ __('site.call.me') }}
+                </x-contact-link>
             @endif
 
             @if ($settings->string('email'))
@@ -43,11 +43,12 @@
         <div>
             <h2>{{ __('site.footer.quick_title') }}</h2>
             <ul class="site-footer__list">
-                <li><a href="{{ route('appointments.create') }}">{{ __('site.nav.appointment') }}</a></li>
+                <li><a href="{{ route('quote.create') }}">{{ __('site.nav.quote') }}</a></li>
+                <li><a href="{{ route('offers.wifi') }}">{{ __('site.nav.wifi') }}</a></li>
+                <li><a href="{{ route('offers.electricians') }}">{{ __('site.nav.electricians') }}</a></li>
+                <li><a href="{{ route('offers.collectivites') }}">{{ __('site.nav.collectivites') }}</a></li>
                 <li><a href="{{ route('workshops.index') }}">{{ __('site.nav.workshops') }}</a></li>
-                <li><a href="{{ route('resources.index') }}">{{ __('site.nav.resources') }}</a></li>
-                <li><a href="{{ route('faq') }}">{{ __('site.nav.faq') }}</a></li>
-                <li><a href="{{ route('partnership.create') }}">{{ __('site.nav.partnership') }}</a></li>
+                <li><a href="{{ route('about') }}">{{ __('site.nav.about') }}</a></li>
             </ul>
         </div>
 

@@ -8,7 +8,6 @@ use App\Enums\AppointmentStatus;
 use App\Enums\AppointmentType;
 use App\Enums\ContactPreference;
 use App\Enums\ContentStatus;
-use App\Enums\PartnerType;
 use App\Enums\RegistrationStatus;
 use App\Enums\SkillLevel;
 use App\Enums\UserRole;
@@ -17,7 +16,6 @@ use App\Models\Appointment;
 use App\Models\AuditLog;
 use App\Models\ContactRequest;
 use App\Models\Page;
-use App\Models\PartnershipRequest;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Workshop;
@@ -337,37 +335,5 @@ class AdminOperationsTest extends TestCase
         ])->assertSessionHasErrors('phone');
 
         $this->assertSame(0, ContactRequest::query()->count());
-    }
-
-    #[Test]
-    public function une_demande_de_partenariat_est_enregistree(): void
-    {
-        $this->post('/partenariats', [
-            ...$this->antiSpamFields(),
-            'organisation_name' => 'Mairie de Testville',
-            'organisation_type' => PartnerType::CityHall->value,
-            'contact_name' => 'Ambroise Testeur',
-            'email' => 'mairie@example.test',
-            'needs' => ['permanence', 'workshops'],
-            'consent' => '1',
-        ])->assertRedirect(route('partnership.create'));
-
-        $request = PartnershipRequest::query()->firstOrFail();
-
-        $this->assertSame('Mairie de Testville', $request->organisation_name);
-        $this->assertSame(['permanence', 'workshops'], $request->needs);
-    }
-
-    #[Test]
-    public function une_demande_de_partenariat_sans_besoin_est_refusee(): void
-    {
-        $this->post('/partenariats', [
-            ...$this->antiSpamFields(),
-            'organisation_name' => 'Mairie de Testville',
-            'organisation_type' => PartnerType::CityHall->value,
-            'contact_name' => 'Ambroise Testeur',
-            'email' => 'mairie@example.test',
-            'consent' => '1',
-        ])->assertSessionHasErrors('needs');
     }
 }

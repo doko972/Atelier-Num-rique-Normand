@@ -12,6 +12,7 @@ use App\Models\ContactRequest;
 use App\Models\Faq;
 use App\Models\Intervention;
 use App\Models\Location;
+use App\Models\Material;
 use App\Models\Municipality;
 use App\Models\OfficialLink;
 use App\Models\Page;
@@ -71,6 +72,7 @@ class AppServiceProvider extends ServiceProvider
         Location::class,
         Partner::class,
         SearchSynonym::class,
+        Material::class,
     ];
 
     public function register(): void

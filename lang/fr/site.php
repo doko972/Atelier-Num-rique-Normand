@@ -43,6 +43,124 @@ return [
         'quote' => 'Demander un devis',
     ],
 
+    'estimate' => [
+        'title' => 'Estimer mon projet',
+        'meta_description' => 'Estimez en deux minutes le coût de votre WiFi, d’une liaison entre bâtiments ou d’une installation Starlink : matériel au prix public et main-d’œuvre, autour de Condé-en-Normandie.',
+        'intro' => 'Répondez à quelques questions : vous obtenez une fourchette de prix, le matériel conseillé à son prix public et où l’acheter. L’audit sur place confirme ensuite le chiffre.',
+        'situations' => [
+            'wifi' => 'WiFi maison ou gîte',
+            'link' => 'Relier un bâtiment',
+            'starlink' => 'Starlink',
+        ],
+        'submit' => 'Calculer l’estimation',
+        'result_title' => 'Votre estimation',
+        'range' => 'de :min à :max',
+        'summary_total' => 'Estimation indicative : :range.',
+        'material_title' => 'Matériel conseillé, à acheter vous-même',
+        'labour_title' => 'Main-d’œuvre',
+        'quantity' => 'Quantité',
+        'unit_price' => 'Prix public',
+        'buy' => 'Où l’acheter',
+        'price_checked' => 'prix constaté le :date',
+        'material_missing' => 'référence précisée à l’audit',
+        'unpriced' => 'à évaluer à l’audit',
+        'total' => 'Total indicatif',
+        'total_with_unpriced' => 'hors postes à évaluer à l’audit',
+        'total_with_missing' => 'hors matériel dont la référence sera précisée à l’audit',
+        'disclaimer' => 'Estimation indicative, établie à partir de vos réponses : seul le devis signé après l’audit vous engage et m’engage. Le matériel est vendu par le vendeur indiqué, au prix public : je ne prends aucune marge dessus.',
+        'next_title' => 'La suite : l’audit sur place',
+        'next_text' => 'Je viens mesurer, repérer les passages de câbles et vous remets le devis définitif. L’audit (69 € pour une maison ou un gîte) est déduit de la facture si vous me confiez l’installation dans les trois mois.',
+        'next_cta' => 'Demander l’audit avec cette estimation',
+        'quote_intro' => 'Bonjour, j’ai fait une estimation sur votre site :',
+        'attributes' => [
+            'surface' => 'la surface',
+            'floors' => 'le nombre de niveaux',
+            'access' => 'l’accès pour les câbles',
+            'distance' => 'la distance',
+            'visibility' => 'la visibilité entre les bâtiments',
+            'mount' => 'l’emplacement de l’antenne',
+        ],
+
+        'wifi' => [
+            'surface' => 'Surface à couvrir (m²)',
+            'surface_help' => 'La surface habitable où vous voulez du WiFi, tous niveaux compris.',
+            'floors' => 'Nombre de niveaux',
+            'floors_help' => 'Rez-de-chaussée compris. Un plancher arrête le WiFi autant qu’un mur.',
+            'thick_walls' => 'Murs en pierre épais (40 cm et plus)',
+            'outdoor' => 'WiFi aussi dehors (terrasse, piscine, cour)',
+            'access' => 'Comment passer les câbles ?',
+            'access_options' => [
+                'easy' => 'Facile : combles ou sous-sol accessibles, ou gaines existantes',
+                'medium' => 'Moyen : il faudra traverser des cloisons',
+                'hard' => 'Difficile : murs épais, dalle à percer, pas d’accès',
+            ],
+            'access_help' => 'C’est ce qui fait varier le prix : le temps de câblage dépend des obstacles, pas de la longueur.',
+            'client_drilling' => 'Je préfère percer moi-même les passages indiqués à l’audit',
+            'client_drilling_help' => 'Vous économisez le temps des traversées les plus longues. Attention : une dalle peut cacher un chauffage au sol ou une gaine électrique, et certains murs sont porteurs ; demandez conseil avant de percer.',
+            'existing_lines' => 'Il y a des prises de téléphone ou d’antenne TV dans les pièces à couvrir',
+            'existing_lines_help' => 'Elles peuvent transporter le réseau sans tirer de câble neuf.',
+            'subtitle' => ':surface m², :floors niveau(x)',
+            'wired_title' => 'Câblé : la meilleure performance',
+            'wireless_title' => 'Sans travaux : rien à percer',
+            'access_points' => '{1} Une borne conseillée|[2,*] :count bornes conseillées',
+        ],
+
+        'link' => [
+            'title' => 'Liaison entre bâtiments',
+            'distance' => 'Distance entre les deux bâtiments',
+            'distances' => [
+                'short' => 'Moins de 100 m',
+                'medium' => 'De 100 à 500 m',
+                'long' => 'Plus de 500 m',
+            ],
+            'visibility' => 'Les deux bâtiments se voient-ils ?',
+            'visibilities' => [
+                'yes' => 'Oui, rien entre les deux',
+                'unknown' => 'Je ne sais pas, ou des arbres en partie',
+                'no' => 'Non, un bâtiment ou une butte les sépare',
+            ],
+            'remote_wifi' => 'Diffuser aussi le WiFi dans le bâtiment relié',
+        ],
+
+        'starlink' => [
+            'title' => 'Installation Starlink',
+            'mount' => 'Où poser l’antenne ?',
+            'mounts' => [
+                'facade' => 'En façade ou en pignon, accessible à l’échelle',
+                'roof' => 'Sur le toit',
+                'mast' => 'Sur un mât déporté, à l’écart du bâtiment',
+            ],
+            'has_kit' => 'J’ai déjà le kit Starlink',
+            'failover' => 'Ajouter un secours automatique 4G/5G en cas de coupure',
+        ],
+
+        'labour' => [
+            'access_points' => '{1} Pose et configuration d’une borne|[2,*] Pose et configuration de :count bornes',
+            'network_setup' => 'Réglage du réseau : nom unique, réseau invités, tests',
+            'cabling' => '{1} Câblage d’une borne|[2,*] Câblage de :count bornes',
+            'mesh_nodes' => '{1} Mise en place d’un module sans fil|[2,*] Mise en place de :count modules sans fil',
+            'line_adapters' => '{1} Une paire d’adaptateurs sur ligne existante|[2,*] :count paires d’adaptateurs sur lignes existantes',
+            'link' => 'Liaison entre les bâtiments',
+            'radio_bridge' => 'Pose et alignement du pont radio',
+            'starlink' => 'Installation Starlink (forfait)',
+            'starlink_extra' => 'Accès et fixation selon l’emplacement',
+            'failover' => 'Mise en place du secours automatique',
+        ],
+
+        'notes' => [
+            'cabling_time' => 'Le câblage est la partie la plus variable : 20 m peuvent prendre une journée derrière un mur de 60 cm, et 40 m une heure dans des combles dégagés. Il est facturé au temps passé et confirmé à l’audit.',
+            'cabling_hard' => 'Avec des murs épais ou une dalle à percer, le câblage peut aller d’une heure à une journée entière : il est chiffré après l’audit. Le scénario « sans travaux » peut l’éviter.',
+            'client_drilling' => 'Vous percez vous-même les passages : je vous indique à l’audit où et à quel diamètre. Le perçage reste sous votre responsabilité.',
+            'wireless' => 'Sans câble neuf, le débit entre les modules est plus faible qu’en câblé, mais suffisant pour la plupart des usages.',
+            'wireless_thick' => 'Derrière des murs épais, les modules sans fil perdent beaucoup de débit : l’audit dira si ce scénario suffit, ou s’il faut relier au moins un module par câble ou par ligne existante.',
+            'wireless_outdoor' => 'Le WiFi extérieur demande une borne reliée par câble : voir le scénario câblé.',
+            'link_no_visibility' => 'Sans visibilité, il faut un relais ou un câble : la solution et son prix se décident à l’audit.',
+            'link_unknown_visibility' => 'La visibilité entre les bâtiments est vérifiée à l’audit, avant tout achat de matériel.',
+            'link_long' => 'Au-delà de 500 m, un modèle d’antenne longue portée est nécessaire : la référence est confirmée à l’audit.',
+            'lift' => 'Hors location de nacelle, si la hauteur l’exige : elle est annoncée avant l’intervention.',
+        ],
+    ],
+
     'quote' => [
         'title' => 'Demander un devis',
         'meta_description' => 'Audit WiFi, réseau, Starlink, baie de brassage ou configuration pour électricien : décrivez votre projet autour de Condé-en-Normandie, je vous rappelle.',
@@ -52,6 +170,7 @@ return [
         'data' => 'Vos données',
         'submit' => 'Envoyer ma demande',
         'sent' => 'Merci, votre demande est bien arrivée. Votre référence est :reference. Je vous rappelle sous deux jours ouvrés.',
+        'shortcut_title' => 'Plus rapide : un message avec des photos',
         'phone_text' => 'Un chantier en cours, une question rapide ? Appelez-moi, c’est souvent le plus simple.',
         'fields' => [
             'profile' => 'Vous êtes',
@@ -105,9 +224,9 @@ return [
     'search' => [
         'title' => 'Rechercher sur le site',
         'results_title' => 'Résultats pour « :query »',
-        'intro' => 'Écrivez votre question avec vos mots, comme vous la poseriez à voix haute. Par exemple : « mon ordinateur est lent » ou « arnaque par SMS ».',
+        'intro' => 'Écrivez votre question avec vos mots, comme vous la poseriez à voix haute. Par exemple : « le WiFi ne passe pas à l’étage » ou « internet dans le gîte ».',
         'label' => 'Que cherchez-vous ?',
-        'placeholder' => 'Par exemple : envoyer une photo',
+        'placeholder' => 'Par exemple : WiFi dans la dépendance',
         'submit' => 'Rechercher',
         'count' => '{1} Une réponse trouvée.|[2,*] :count réponses trouvées, les plus utiles en premier.',
         'none_title' => 'Je n’ai rien trouvé pour « :query ».',
@@ -115,16 +234,17 @@ return [
         'phone_text' => 'Dites-moi simplement ce qui vous arrive : je vous oriente vers la bonne fiche, ou nous en parlons ensemble.',
         'examples_title' => 'Exemples de recherches',
         'examples' => [
-            'Reconnaître une arnaque',
-            'Envoyer une photo',
-            'Déclarer ses impôts',
-            'Mot de passe oublié',
-            'Faire un appel vidéo',
+            'WiFi absent à l’étage',
+            'Internet dans la dépendance',
+            'Installer Starlink',
+            'Configurer un switch',
+            'Caméra pour surveiller les vêlages',
             'Combien ça coûte',
         ],
         'browse_title' => 'Ou parcourez les rubriques',
         'types' => [
             'page' => 'Page',
+            'offer' => 'Prestation',
             'service' => 'Ce que je vous apprends',
             'guide' => 'Fiche pratique',
             'article' => 'Article',
@@ -142,10 +262,10 @@ return [
                 'keywords' => 'tarif prix combien coute cout payer paiement argent euros cher gratuit facture devis',
             ],
             [
-                'title' => 'Prendre rendez-vous',
-                'summary' => 'Demandez une séance chez vous ou près de chez vous. Je vous rappelle pour fixer la date.',
-                'route' => 'appointments.create',
-                'keywords' => 'rendez vous rdv reserver reservation seance venir domicile maison chez moi',
+                'title' => 'Demander un devis',
+                'summary' => 'Décrivez votre projet : je vous rappelle pour fixer l’audit ou vous donner un premier chiffrage.',
+                'route' => 'quote.create',
+                'keywords' => 'devis chiffrage estimation rendez vous rdv audit intervention venir projet chantier',
             ],
             [
                 'title' => 'Contact',
@@ -181,15 +301,28 @@ return [
     'call' => [
         'now' => 'Appeler maintenant',
         'label' => 'Appeler le',
-        'open' => 'Je réponds au téléphone en ce moment.',
-        'closed' => 'Le téléphone n’est pas décroché en ce moment.',
+        'short' => 'Appeler',
+        'me' => 'M’appeler',
+        // Le numéro n'est jamais écrit dans la page : il est reconstitué au
+        // clic, pour échapper aux robots qui collectent les numéros.
+        'reveal' => 'Afficher le numéro',
+        'reveal_fallback' => 'Me joindre par le formulaire de contact',
+        // En journée, le téléphone sonne souvent pendant un chantier :
+        // mieux vaut le dire que promettre une réponse immédiate.
+        'open' => 'En journée, je suis souvent sur un chantier : si je ne décroche pas, laissez un message ou écrivez-moi, je vous rappelle dans la journée.',
+        'closed' => 'Je ne réponds pas au téléphone en ce moment.',
         'hours_title' => 'Horaires d’appel',
-        // Le SMS est proposé après l'appel, jamais à sa place : la plupart des
-        // personnes accompagnées trouvent le téléphone plus simple que l'écrit.
-        // Il reste indispensable à celles qui entendent mal.
-        'sms_intro' => 'Vous entendez mal ou vous préférez écrire ?',
-        'sms_action' => 'Envoyez-moi un SMS au',
-        'sms_promise' => 'Je réponds dans la journée.',
+    ],
+
+    // Boutons « écrivez-moi » : WhatsApp et SMS.
+    'message' => [
+        'title' => 'Plutôt par écrit ?',
+        'intro' => 'Décrivez votre besoin et joignez des photos : la box, la baie, la façade ou le bâtiment à relier. Je vous donne une première idée avant même l’audit.',
+        'whatsapp' => 'WhatsApp',
+        'sms' => 'SMS',
+        'write' => 'Écrire',
+        'prefill' => 'Bonjour, je vous écris depuis votre site. Mon besoin (je joins des photos si possible) : ',
+        'prefill_subject' => 'Bonjour, je vous écris depuis votre site au sujet de « :subject ». Mon besoin (je joins des photos si possible) : ',
     ],
 
     'breadcrumb' => [
@@ -405,8 +538,10 @@ return [
 
     'pricing' => [
         'title' => 'Tarifs',
-        'intro' => 'Les tarifs sont clairs et annoncés à l’avance. Un devis est possible pour toute demande particulière.',
+        'meta_description' => 'Tarifs main-d’œuvre : audit WiFi 69 €, Starlink, prises RJ45, baie de brassage, WiFi mesh, caméras IP, configuration pour électriciens. Autour de Condé-en-Normandie.',
+        'intro' => 'Je facture uniquement mon travail. Vous achetez le matériel vous-même, au prix public, sur la liste précise que je vous remets : je ne prends aucune marge dessus.',
         'on_quote' => 'Sur devis',
+        'from' => 'à partir de :amount',
         'includes' => 'Ce qui est inclus',
         'duration' => 'Durée',
         'travel' => 'Frais de déplacement',
@@ -414,22 +549,13 @@ return [
         'cancellation' => 'Annulation',
         'empty' => 'Les tarifs sont en cours de mise à jour. Appelez-moi, je vous renseigne.',
         'quote_cta' => 'Demander un devis',
-
-        // Affichés uniquement une fois le numéro de déclaration SAP
-        // renseigné dans les paramètres.
-        'sap_badge' => 'Crédit d’impôt de 50 %',
-        'sap_after_credit' => 'Soit :amount après crédit d’impôt, pour une séance à votre domicile.',
-        'sap_title' => 'Le crédit d’impôt, pour l’aide à votre domicile',
-        'sap_intro' => 'Je suis déclaré organisme de services à la personne (n° :number). Pour l’aide que je vous apporte chez vous, vous récupérez 50 % des sommes payées sous forme de crédit d’impôt. Même si vous ne payez pas d’impôt sur le revenu : le Trésor public vous rembourse alors la somme.',
-        'sap_eligible_title' => 'Ouvre droit au crédit d’impôt',
-        'sap_not_eligible_title' => 'N’y ouvre pas droit',
-        'sap_not_eligible' => [
-            'L’aide par téléphone ou en visio',
-            'Les séances dans une salle ou un lieu partenaire',
-            'Les ateliers collectifs',
-            'Les interventions pour une mairie, une association ou une entreprise',
+        'notes_title' => 'Bon à savoir',
+        'notes' => [
+            'audit' => 'L’audit est intégralement déduit de la facture si vous me confiez l’installation dans les trois mois.',
+            'hardware' => 'Le matériel n’est jamais compris : vous l’achetez au prix public. Les petites fournitures (vis, chevilles, colliers, mastic) sont comprises.',
+            'travel' => 'Déplacement compris dans un rayon de 25 km autour de Condé-en-Normandie.',
+            'vat' => 'Prix nets, TVA non applicable (article 293 B du code général des impôts).',
         ],
-        'sap_ceiling' => 'Pour l’assistance informatique, le crédit d’impôt porte sur 3 000 € de dépenses au plus par an et par foyer. Je vous remets chaque année une attestation fiscale à joindre à votre déclaration de revenus.',
     ],
 
     'resources' => [

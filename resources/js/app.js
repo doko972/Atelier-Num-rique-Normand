@@ -12,6 +12,7 @@ import { initMobileMenu } from './modules/menu.js';
 import { initConfirmations } from './modules/confirm.js';
 import { initCookieBanner } from './modules/cookies.js';
 import { initFormGuards } from './modules/forms.js';
+import { initContactLinks } from './modules/contact-links.js';
 
 const boot = () => {
     initAccessibilityPreferences();
@@ -19,6 +20,7 @@ const boot = () => {
     initConfirmations();
     initCookieBanner();
     initFormGuards();
+    initContactLinks();
 };
 
 if (document.readyState === 'loading') {

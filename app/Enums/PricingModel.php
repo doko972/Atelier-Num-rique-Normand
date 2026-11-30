@@ -23,6 +23,8 @@ enum PricingModel: string
     case LocalAuthority = 'local_authority';
     case Quote = 'quote';
     case Mileage = 'mileage';
+    case Audit = 'audit';
+    case Flat = 'flat';
 
     /**
      * Le tarif est-il exprimé par un montant, ou sur devis ?

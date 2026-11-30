@@ -42,46 +42,24 @@
         @endforeach
     </div>
 
-    {{-- ================== Documents à imprimer ================== --}}
-    <section class="admin-panel" aria-labelledby="documents">
-        <h2 class="admin-panel__title" id="documents">{{ __('admin.dashboard.documents_title') }}</h2>
-
-        <p class="text-small text-muted">{{ __('admin.dashboard.documents_help') }}</p>
-
-        <div class="btn-group" style="margin-top: 1rem">
-            <a class="btn btn--outline" href="{{ route('leaflet') }}" target="_blank" rel="noopener">
-                {{ __('admin.dashboard.leaflet') }}
-                <span class="visually-hidden">({{ __('site.common.new_window') }})</span>
-            </a>
-
-            <a class="btn btn--outline" href="{{ route('partnership.brochure') }}" target="_blank" rel="noopener">
-                {{ __('admin.dashboard.brochure') }}
-                <span class="visually-hidden">({{ __('site.common.new_window') }})</span>
-            </a>
-        </div>
-    </section>
-
     {{-- ================== Points de vigilance ================== --}}
     <section class="admin-panel" aria-labelledby="alertes">
         <h2 class="admin-panel__title" id="alertes">{{ __('admin.dashboard.alerts_title') }}</h2>
 
         @php
-            $sapAlert = $sapSummary?->needsAttention() ?? false;
-            $hasAlerts = $overdueGdpr > 0 || $guidesNeedingReview->isNotEmpty() || $overdueCallbacks->isNotEmpty() || $sapAlert;
+            $revenueAlert = $revenueSummary?->needsAttention() ?? false;
+            $hasAlerts = $overdueGdpr > 0 || $guidesNeedingReview->isNotEmpty() || $overdueCallbacks->isNotEmpty() || $revenueAlert || $staleMaterials > 0;
         @endphp
 
         @unless ($hasAlerts)
             <p class="text-muted">{{ __('admin.dashboard.no_alerts') }}</p>
         @endunless
 
-        @if ($sapAlert)
-            <x-alert :variant="$sapSummary->status() === 'over' ? 'danger' : 'warning'">
+        @if ($revenueAlert)
+            <x-alert :variant="$revenueSummary->statusVariant()">
                 <p>
-                    {{ __('admin.dashboard.sap_alert', [
-                        'share' => number_format((float) $sapSummary->otherShare(), 1, ',', ' '),
-                        'year' => $sapSummary->year,
-                    ]) }}
-                    <a href="{{ route('admin.interventions.report') }}">{{ __('admin.nav.sap_report') }}</a>
+                    {{ __("admin.interventions.summary.help.{$revenueSummary->status()}") }}
+                    <a href="{{ route('admin.interventions.report') }}">{{ __('admin.nav.revenue_report') }}</a>
                 </p>
             </x-alert>
         @endif
@@ -110,6 +88,15 @@
                     </li>
                 @endforeach
             </ul>
+        @endif
+
+        @if ($staleMaterials > 0)
+            <x-alert variant="warning">
+                <p>
+                    {{ trans_choice('admin.dashboard.materials_stale', $staleMaterials, ['count' => $staleMaterials]) }}
+                    <a href="{{ route('admin.materials.index', ['tri' => 'checked_on', 'sens' => 'asc']) }}">{{ __('admin.nav.materials') }}</a>
+                </p>
+            </x-alert>
         @endif
 
         @if ($guidesNeedingReview->isNotEmpty())

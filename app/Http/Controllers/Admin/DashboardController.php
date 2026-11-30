@@ -11,9 +11,10 @@ use App\Models\AuditLog;
 use App\Models\ContactRequest;
 use App\Models\DataDeletionRequest;
 use App\Models\DataExportRequest;
+use App\Models\Material;
 use App\Models\PracticalGuide;
 use App\Models\WorkshopRegistration;
-use App\Services\SapComplianceService;
+use App\Services\RevenueService;
 use App\Services\StatisticsService;
 use Illuminate\Contracts\View\View;
 
@@ -22,15 +23,15 @@ use Illuminate\Contracts\View\View;
  */
 class DashboardController extends Controller
 {
-    public function __invoke(StatisticsService $statistics, SapComplianceService $sap): View
+    public function __invoke(StatisticsService $statistics, RevenueService $revenue): View
     {
         $user = request()->user();
 
         return view('admin.dashboard', [
-            // Répartition SAP / hors SAP : signalée dès qu'elle approche de
-            // la limite, pour arbitrer avant d'accepter une commande.
-            'sapSummary' => $user->hasPermission(Permission::ManageInterventions)
-                ? $sap->yearSummary((int) now()->year)
+            // Seuil de TVA et plafond de la micro-entreprise : signalés dès
+            // qu'ils approchent, pour ne pas les découvrir en fin d'année.
+            'revenueSummary' => $user->hasPermission(Permission::ManageInterventions)
+                ? $revenue->yearSummary((int) now()->year)
                 : null,
 
             'counters' => $statistics->dashboardCounters(),
@@ -68,6 +69,12 @@ class DashboardController extends Controller
                 ->get(),
 
             // Alertes techniques et de conformité.
+            // Un prix non revérifié ferait afficher au simulateur un montant
+            // que le client ne retrouverait pas chez le vendeur.
+            'staleMaterials' => $user->hasPermission(Permission::ManageContent)
+                ? Material::query()->stale()->count()
+                : 0,
+
             'guidesNeedingReview' => PracticalGuide::query()
                 ->published()
                 ->where(function ($query): void {

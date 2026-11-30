@@ -11,14 +11,47 @@
 
 .a11y-bar__inner {
     @include a.container;
+    display: block;
+    text-align: end;
+}
+
+// Bouton unique, à droite : les réglages restent à un clic sans occuper la
+// première ligne de l'écran.
+.a11y-bar__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: a.$space-3xs;
+    min-height: 2rem;
+    padding-inline: a.$space-2xs;
+    cursor: pointer;
+    font-weight: a.$font-weight-bold;
+    list-style: none;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &::after {
+        content: '▾';
+        transition: transform var(--transition-fast);
+    }
+
+    &:focus-visible {
+        @include a.focus-ring(#ffffff);
+    }
+}
+
+.a11y-bar__details[open] .a11y-bar__summary::after {
+    transform: rotate(180deg);
+}
+
+.a11y-bar__panel {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    // Sur mobile, la barre est centrée et compacte ; sur grand écran, elle se
-    // range à droite pour ne pas concurrencer la marque.
     justify-content: center;
     gap: a.$space-3xs;
-    padding-block: a.$space-3xs;
+    padding-block: a.$space-3xs a.$space-2xs;
 
     @include a.from('md') {
         justify-content: flex-end;
@@ -26,14 +59,10 @@
     }
 }
 
-// Le titre de la barre n'apporte rien visuellement sur mobile, où la place
-// est comptée, mais il reste indispensable au groupe de boutons.
+// Le résumé porte déjà le titre : celui-ci ne sert plus qu'à nommer le
+// groupe de boutons pour les lecteurs d'écran.
 .a11y-bar__label {
-    font-weight: a.$font-weight-bold;
-
-    @include a.until('md') {
-        @include a.visually-hidden;
-    }
+    @include a.visually-hidden;
 }
 
 .a11y-bar__size-label {
@@ -148,11 +177,33 @@
     }
 }
 
-// Le verbe est masqué sur les écrans très étroits pour laisser toute la place
-// au numéro, qui est l'information utile.
-.call-bar__verb {
-    @media (max-width: 22.5rem) {
-        @include a.visually-hidden;
+// L'icône garde sa taille : sans cela, le libellé le plus long
+// (« WhatsApp ») l'écrase sur les écrans étroits.
+.call-bar__link svg {
+    flex: none;
+}
+
+// Trois boutons côte à côte : WhatsApp, SMS, appel. Un filet clair les
+// sépare pour qu'on ne vise pas le voisin du pouce.
+.call-bar__link + .call-bar__link {
+    border-inline-start: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.call-bar__link--whatsapp {
+    background-color: var(--color-whatsapp);
+
+    &:hover,
+    &:focus {
+        background-color: var(--color-whatsapp-dark);
+    }
+}
+
+.call-bar__link--sms {
+    background-color: var(--color-primary);
+
+    &:hover,
+    &:focus {
+        background-color: var(--color-primary-dark);
     }
 }
 
