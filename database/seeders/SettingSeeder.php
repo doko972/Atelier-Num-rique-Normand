@@ -46,6 +46,9 @@ class SettingSeeder extends Seeder
         'Je me déplace dans un rayon de 20 kilomètres. Au-delà, des frais de déplacement peuvent s’appliquer : ils vous sont annoncés avant le rendez-vous.',
         'Aide informatique et démarches en ligne à Condé-en-Normandie et alentour. Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
         'Une question ? Appelez-moi simplement ou demandez un rendez-vous.',
+
+        // SIRET de l'ancien siège de Mondeville, fermé le 23 mai 2026.
+        '939 474 755 00013',
     ];
 
     public function run(): void
@@ -219,7 +222,8 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'siret',
-                'value' => '939 474 755 00013',
+                // Siège de Condé-en-Normandie, ouvert le 23 mai 2026.
+                'value' => '939 474 755 00021',
                 'group' => 'legal',
                 'label' => 'Numéro SIRET',
             ],

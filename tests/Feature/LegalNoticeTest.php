@@ -36,7 +36,7 @@ class LegalNoticeTest extends TestCase
         $response->assertOk();
         $response->assertSee('David Grougi');
         $response->assertSee('Entreprise individuelle — micro-entrepreneur', escape: false);
-        $response->assertSee('939 474 755 00013');
+        $response->assertSee('939 474 755 00021');
         $response->assertSee('3 route de Vassy');
         $response->assertSee('14110 Condé-en-Normandie', escape: false);
         // Le numéro, obligatoire, s'affiche à la demande : un clic que les
