@@ -420,15 +420,16 @@ Le mot de passe est engendré et affiché une seule fois. L'option
 
 ### 11.4 Les assets doivent être construits ailleurs
 
-`public/build` est ignoré par Git (`.gitignore`) et npm n'est pas disponible.
-Sans ce dossier, le site s'affiche sans aucun style.
+npm n'est pas disponible sur le serveur. Depuis novembre 2026, `public/build`
+est **suivi par Git** : on le construit sur sa machine, on le commite avec
+les modifications de style, et `git pull` l'apporte sur le serveur.
 
 ```bash
-npm run build          # sur votre machine
+npm run build          # sur votre machine, avant de commiter
 ```
 
-puis téléverser `public/build` par FTP ou depuis le gestionnaire de fichiers.
-Il faut le refaire à chaque modification des feuilles de style.
+Sans ce dossier à jour, le site s'affiche avec les anciens styles, ou sans
+aucun style.
 
 ### 11.5 Déroulé complet
 
