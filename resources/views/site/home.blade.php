@@ -35,12 +35,6 @@
                         {{ __('site.cta.quote') }}
                     </a>
 
-                    {{-- Le positionnement le plus singulier du service : un
-                         électricien doit se savoir concerné dès l'arrivée. --}}
-                    <a class="btn btn--primary btn--lg" href="{{ route('offers.electricians') }}">
-                        {{ __('site.home.actions_electrician') }}
-                    </a>
-
                     @if ($settings->hasPhone())
                         <x-contact-link channel="tel" class="btn btn--outline btn--lg">
                             <x-icon name="telephone" class="btn__icon" />

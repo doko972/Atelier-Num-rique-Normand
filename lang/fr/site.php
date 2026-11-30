@@ -331,7 +331,6 @@ return [
     ],
 
     'home' => [
-        'actions_electrician' => 'Je suis électricien',
         'pledges' => [
             'audit' => [
                 'title' => 'Un audit avant tout devis',
