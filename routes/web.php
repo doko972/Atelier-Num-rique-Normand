@@ -21,6 +21,32 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', Site\HomeController::class)->name('home');
 
+// Pages d'offre : une adresse par situation, lisible et stable.
+foreach ([
+    '/wifi-et-reseau' => 'wifi',
+    '/wifi-et-reseau/maisons-en-pierre-et-gites' => 'wifi_stone',
+    '/wifi-et-reseau/liaison-entre-batiments' => 'wifi_link',
+    '/wifi-et-reseau/wifi-exterieur' => 'wifi_outdoor',
+    '/wifi-et-reseau/starlink-et-secours-internet' => 'wifi_starlink',
+    '/wifi-et-reseau/entreprises-et-commerces' => 'wifi_business',
+    '/wifi-et-reseau/exploitations-agricoles' => 'wifi_farm',
+    '/electriciens-et-integrateurs' => 'electricians',
+    '/collectivites' => 'collectivites',
+    '/collectivites/ateliers-numeriques' => 'collectivites_workshops',
+    '/collectivites/reseau-batiments-communaux' => 'collectivites_network',
+] as $uri => $page) {
+    Route::get($uri, Site\OfferController::class)
+        ->defaults('page', $page)
+        ->name(Site\OfferController::ROUTES[$page]);
+}
+
+Route::controller(Site\QuoteController::class)->group(function (): void {
+    Route::get('/demande-de-devis', 'create')->name('quote.create');
+    Route::post('/demande-de-devis', 'store')
+        ->middleware('throttle:formulaires')
+        ->name('quote.store');
+});
+
 Route::controller(Site\ServiceController::class)->group(function (): void {
     Route::get('/mes-services', 'index')->name('services.index');
     Route::get('/mes-services/{category:slug}', 'show')->name('services.show');

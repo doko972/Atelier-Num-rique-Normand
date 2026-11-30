@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Demande de partenariat '.$partnershipRequest->reference)
+@section('title', 'Demande '.$partnershipRequest->reference)
 
 @section('content')
     <div class="admin-page-header">

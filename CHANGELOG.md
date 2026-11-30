@@ -9,6 +9,34 @@ Les migrations destructives sont signalées explicitement.
 
 ## [Non publié]
 
+### Changé — repositionnement vers le réseau professionnel (étape 1 sur 2)
+
+L'activité quitte l'aide informatique aux particuliers pour le WiFi, le
+réseau et la connexion (gîtes, entreprises, exploitations, électriciens),
+plus les ateliers numériques financés par les mairies. Main-d'œuvre
+seule : le client achète le matériel au prix public.
+
+- **Pages d'offre** (`lang/fr/offers.php`, une par situation) :
+  `/wifi-et-reseau` et ses six sous-pages (maisons en pierre et gîtes,
+  liaison entre bâtiments, WiFi extérieur, Starlink et secours, entreprises,
+  exploitations agricoles), `/electriciens-et-integrateurs`,
+  `/collectivites` avec `/ateliers-numeriques` et
+  `/reseau-batiments-communaux`. Prix « à partir de », méthode en quatre
+  étapes, questions fréquentes.
+- **Demande de devis** (`/demande-de-devis`) par profil : électricien,
+  prestataire informatique, entreprise, exploitation, gîte, propriétaire,
+  mairie. Téléphone ou courriel au choix. Enregistrée avec les demandes de
+  partenariat, renommées « Demandes de devis » dans le back-office.
+- **Accueil, menu et accroche** réécrits ; menu ramené à six entrées.
+- Mention de consentement élargie (version 1.1).
+
+### Déploiement de l'étape 1
+
+- Migration `2026_11_30_000100_allow_quote_requests_without_email`.
+- `db:seed --force` : les anciens textes d'accueil, s'ils n'ont pas été
+  retouchés depuis le back-office, sont remplacés par les nouveaux.
+- Feuilles de style modifiées : téléverser `public/build`.
+
 ### Ajouté — distinction services à la personne / hors SAP
 
 - **Registre des prestations réalisées** (*Au quotidien › Prestations

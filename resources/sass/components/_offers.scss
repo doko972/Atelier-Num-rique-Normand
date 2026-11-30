@@ -1,0 +1,80 @@
+// =============================================================================
+// Pages d'offre et accueil professionnel
+// =============================================================================
+@use '../abstracts' as a;
+
+.offer__actions {
+    margin-top: a.$space-md;
+}
+
+// Grille de prix : le libellé et sa précision à gauche, le montant à droite,
+// empilés sur téléphone. Une liste de définitions plutôt qu'un tableau : il
+// n'y a qu'une seule « colonne » de valeurs.
+.offer-prices {
+    margin: a.$space-md 0;
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+.offer-prices__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: a.$space-2xs a.$space-md;
+    padding-block: a.$space-sm;
+    border-bottom: var(--border-width) solid var(--color-border);
+
+    dt {
+        flex: 1 1 18rem;
+        font-weight: a.$font-weight-bold;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.offer-prices__note {
+    display: block;
+    font-weight: a.$font-weight-normal;
+    font-size: a.$font-size-sm;
+    color: var(--color-text-muted);
+    margin-top: a.$space-3xs;
+}
+
+.offer-prices__amount {
+    font-size: a.$font-size-xl;
+    font-weight: a.$font-weight-bold;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+// Méthode en quatre étapes : deux par ligne sur tablette, toutes sur une
+// ligne au-delà, pour qu'aucune ne reste seule sur sa rangée.
+.steps--four {
+    @include a.from('md') {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include a.from('lg') {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+// Situations dans lesquelles le client se reconnaît : ni oui ni non, une
+// simple entrée en matière.
+.check-list--arrow li::before {
+    content: '→';
+    color: var(--color-primary);
+}
+
+// Engagements affichés à côté du titre de l'accueil.
+.hero__pledges {
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: a.$radius-lg;
+    padding: a.$space-md;
+
+    li + li {
+        margin-top: a.$space-sm;
+    }
+}

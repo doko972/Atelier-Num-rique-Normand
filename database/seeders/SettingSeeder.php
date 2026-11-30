@@ -37,6 +37,15 @@ class SettingSeeder extends Seeder
         'contact@example.test',
         'Votre conseiller numérique',
         'Vous pouvez laisser un message avec votre nom et votre numéro. Je vous rappellerai dès que possible.',
+
+        // Textes de l'ancien positionnement (aide informatique aux
+        // particuliers), remplacés en novembre 2026.
+        'Conseiller numérique à Condé-en-Normandie',
+        'Besoin d’aide avec un ordinateur, un smartphone ou une démarche en ligne ?',
+        'Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
+        'Je me déplace dans un rayon de 20 kilomètres. Au-delà, des frais de déplacement peuvent s’appliquer : ils vous sont annoncés avant le rendez-vous.',
+        'Aide informatique et démarches en ligne à Condé-en-Normandie et alentour. Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
+        'Une question ? Appelez-moi simplement ou demandez un rendez-vous.',
     ];
 
     public function run(): void
@@ -87,7 +96,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'site_tagline',
-                'value' => 'Conseiller numérique à Condé-en-Normandie',
+                'value' => 'Réseau, WiFi et connexion en Suisse Normande',
                 'group' => 'general',
                 'label' => 'Phrase de présentation',
                 'help' => 'Affichée sous le nom et reprise dans le titre de la page d’accueil. Mentionnez le métier et la commune : c’est ainsi qu’on vous cherchera.',
@@ -156,28 +165,28 @@ class SettingSeeder extends Seeder
             // -- Page d'accueil -------------------------------------------
             [
                 'key' => 'home_hero_title',
-                'value' => 'Besoin d’aide avec un ordinateur, un smartphone ou une démarche en ligne ?',
+                'value' => 'Le WiFi qui passe les murs en pierre, et le réseau qui relie vos bâtiments.',
                 'type' => 'text',
                 'group' => 'home',
                 'label' => 'Titre principal de la page d’accueil',
             ],
             [
                 'key' => 'home_hero_subtitle',
-                'value' => 'Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
+                'value' => 'Gîtes, entreprises, exploitations agricoles et mairies : audit, installation et configuration, de la baie de brassage au pont WiFi.',
                 'type' => 'text',
                 'group' => 'home',
                 'label' => 'Sous-titre de la page d’accueil',
             ],
             [
                 'key' => 'home_visit_area',
-                'value' => 'Je me déplace dans un rayon de 20 kilomètres. Au-delà, des frais de déplacement peuvent s’appliquer : ils vous sont annoncés avant le rendez-vous.',
+                'value' => 'J’interviens dans un rayon de 25 kilomètres autour de Condé-en-Normandie, déplacement compris. Au-delà, sur devis.',
                 'type' => 'text',
                 'group' => 'home',
-                'label' => 'Zone d’intervention à domicile',
+                'label' => 'Zone d’intervention',
             ],
             [
                 'key' => 'meta_description',
-                'value' => 'Aide informatique et démarches en ligne à Condé-en-Normandie et alentour. Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
+                'value' => 'WiFi pour maisons en pierre et gîtes, ponts radio entre bâtiments, Starlink, baies de brassage et configuration réseau pour électriciens, autour de Condé-en-Normandie.',
                 'type' => 'text',
                 'group' => 'home',
                 'label' => 'Description pour les moteurs de recherche',
@@ -185,7 +194,7 @@ class SettingSeeder extends Seeder
             ],
             [
                 'key' => 'home_final_cta',
-                'value' => 'Une question ? Appelez-moi simplement ou demandez un rendez-vous.',
+                'value' => 'Décrivez votre projet en quelques lignes, ou appelez-moi : je vous rappelle pour fixer l’audit.',
                 'type' => 'text',
                 'group' => 'home',
                 'label' => 'Dernier appel à l’action',

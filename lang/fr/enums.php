@@ -194,6 +194,11 @@ return [
         'france_services' => 'Maison France Services',
         'company' => 'Entreprise locale',
         'training_organisation' => 'Organisme de formation',
+        'electrician' => 'Électricien ou artisan du bâtiment',
+        'it_provider' => 'Prestataire informatique',
+        'gite' => 'Gîte ou chambre d’hôtes',
+        'farm' => 'Exploitation agricole',
+        'homeowner' => 'Propriétaire d’une maison',
         'other' => 'Autre structure',
     ],
 

@@ -1,16 +1,14 @@
 @php
     $settings = app(\App\Services\SettingsService::class);
 
-    // Menu court et peu profond : aucun sous-menu déroulant (codex §6).
+    // Menu court et peu profond : aucun sous-menu déroulant (codex §6). Six
+    // entrées tiennent sur une ligne ; les dix précédentes en prenaient deux.
     $links = [
-        ['route' => 'services.index', 'label' => __('site.nav.services'), 'active' => 'mes-services*'],
+        ['route' => 'offers.wifi', 'label' => __('site.nav.wifi'), 'active' => 'wifi-et-reseau*'],
+        ['route' => 'offers.electricians', 'label' => __('site.nav.electricians'), 'active' => 'electriciens-et-integrateurs'],
+        ['route' => 'offers.collectivites', 'label' => __('site.nav.collectivites'), 'active' => 'collectivites*'],
         ['route' => 'workshops.index', 'label' => __('site.nav.workshops'), 'active' => 'ateliers*'],
-        ['route' => 'procedures', 'label' => __('site.nav.procedures'), 'active' => 'demarches-en-ligne'],
-        ['route' => 'security', 'label' => __('site.nav.security'), 'active' => 'securite-et-arnaques'],
-        ['route' => 'resources.index', 'label' => __('site.nav.resources'), 'active' => 'conseils-pratiques*'],
         ['route' => 'pricing', 'label' => __('site.nav.pricing'), 'active' => 'tarifs'],
-        ['route' => 'partnership.create', 'label' => __('site.nav.partnership'), 'active' => 'partenariats'],
-        ['route' => 'about', 'label' => __('site.nav.about'), 'active' => 'a-propos'],
         ['route' => 'contact.create', 'label' => __('site.nav.contact'), 'active' => 'contact'],
     ];
 @endphp
@@ -125,9 +123,9 @@
                     <li>
                         <a
                             class="main-nav__link main-nav__link--cta"
-                            href="{{ route('appointments.create') }}"
-                            @if (request()->is('prendre-rendez-vous*')) aria-current="page" @endif
-                        >{{ __('site.nav.appointment') }}</a>
+                            href="{{ route('quote.create') }}"
+                            @if (request()->is('demande-de-devis*')) aria-current="page" @endif
+                        >{{ __('site.nav.quote') }}</a>
                     </li>
                 </ul>
             </nav>

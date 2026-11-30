@@ -22,7 +22,7 @@ return [
 
         'contact_request' => 'J’accepte que mes coordonnées et mon message soient conservés afin de recevoir une réponse. Ces informations ne sont transmises à personne d’autre.',
 
-        'partnership_request' => 'J’accepte que les coordonnées professionnelles indiquées soient conservées afin d’étudier ma demande de partenariat.',
+        'partnership_request' => 'J’accepte que les coordonnées indiquées soient conservées afin d’étudier ma demande et d’y répondre. Ces informations ne sont transmises à personne d’autre.',
 
         'voice_message' => 'J’autorise le dépôt d’un message vocal sur mon répondeur si je ne réponds pas.',
     ],

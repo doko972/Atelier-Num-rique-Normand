@@ -55,16 +55,14 @@ class ResponsiveNavigationTest extends TestCase
         $response = $this->get('/');
 
         foreach ([
-            route('services.index'),
+            route('offers.wifi'),
+            route('offers.electricians'),
+            route('offers.collectivites'),
             route('workshops.index'),
-            route('procedures'),
-            route('security'),
-            route('resources.index'),
             route('pricing'),
-            route('partnership.create'),
-            route('about'),
             route('contact.create'),
-            route('appointments.create'),
+            route('quote.create'),
+            route('search'),
         ] as $url) {
             $response->assertSee('href="'.$url.'"', escape: false);
         }

@@ -28,7 +28,7 @@ class SettingsService
      */
     protected const array DEFAULTS = [
         'site_name' => 'L’Atelier Numérique Normand',
-        'site_tagline' => 'Conseiller numérique à Condé-en-Normandie',
+        'site_tagline' => 'Réseau, WiFi et connexion en Suisse Normande',
         'adviser_name' => '',
         'phone' => '',
         'phone_display' => '',
@@ -37,10 +37,10 @@ class SettingsService
         'postal_code' => '',
         'city' => '',
         'closed_message' => 'Vous pouvez laisser un message avec votre nom et votre numéro. Je vous rappellerai dès que possible.',
-        'home_hero_title' => 'Besoin d’aide avec un ordinateur, un smartphone ou une démarche en ligne ?',
-        'home_hero_subtitle' => 'Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
-        'home_final_cta' => 'Une question ? Appelez-moi simplement ou demandez un rendez-vous.',
-        'meta_description' => 'Aide informatique et démarches en ligne à Condé-en-Normandie et alentour. Je vous accompagne pas à pas, avec patience et sans jargon, à domicile ou près de chez vous.',
+        'home_hero_title' => 'Le WiFi qui passe les murs en pierre, et le réseau qui relie vos bâtiments.',
+        'home_hero_subtitle' => 'Gîtes, entreprises, exploitations agricoles et mairies : audit, installation et configuration, de la baie de brassage au pont WiFi.',
+        'home_final_cta' => 'Décrivez votre projet en quelques lignes, ou appelez-moi : je vous rappelle pour fixer l’audit.',
+        'meta_description' => 'WiFi pour maisons en pierre et gîtes, ponts radio entre bâtiments, Starlink, baies de brassage et configuration réseau pour électriciens, autour de Condé-en-Normandie.',
         'home_visit_area' => '',
         'siret' => '',
         'legal_status' => '',

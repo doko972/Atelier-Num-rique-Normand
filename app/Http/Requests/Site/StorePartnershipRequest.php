@@ -24,6 +24,18 @@ class StorePartnershipRequest extends PublicFormRequest
     }
 
     /**
+     * Libellés de tous les besoins jamais proposés : ceux de l'ancien
+     * formulaire de partenariat et ceux de la demande de devis, qui
+     * partagent la même table.
+     *
+     * @return array<string, string>
+     */
+    public static function allNeedLabels(): array
+    {
+        return [...self::needOptions(), ...StoreQuoteRequest::needOptions()];
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function rules(): array

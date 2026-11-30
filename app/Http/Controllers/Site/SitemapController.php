@@ -24,6 +24,11 @@ class SitemapController extends Controller
         // Pages fixes, avec leur importance relative.
         foreach ([
             ['route' => 'home', 'priority' => '1.0', 'frequency' => 'weekly'],
+            ...collect(OfferController::ROUTES)
+                ->map(fn (string $route): array => ['route' => $route, 'priority' => '0.9', 'frequency' => 'monthly'])
+                ->values()
+                ->all(),
+            ['route' => 'quote.create', 'priority' => '0.9', 'frequency' => 'yearly'],
             ['route' => 'services.index', 'priority' => '0.9', 'frequency' => 'monthly'],
             ['route' => 'workshops.index', 'priority' => '0.9', 'frequency' => 'weekly'],
             ['route' => 'appointments.create', 'priority' => '0.9', 'frequency' => 'monthly'],

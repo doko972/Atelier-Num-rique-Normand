@@ -22,7 +22,9 @@ class ConsentService
      * Version courante des mentions de consentement. À incrémenter dès que le
      * texte affiché change, afin de conserver un historique exploitable.
      */
-    public const string CURRENT_VERSION = '1.0';
+    // 1.1 : la mention de la demande de partenariat couvre aussi la demande
+    // de devis (novembre 2026).
+    public const string CURRENT_VERSION = '1.1';
 
     public function record(
         Model $subject,

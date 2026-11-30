@@ -51,7 +51,7 @@ class PartnershipRequestController extends Controller
             'partnershipRequest' => $partnershipRequest->load(['municipality', 'assignee', 'consentLogs']),
             'statuses' => RequestStatus::partnershipCases(),
             'advisers' => User::query()->advisers()->orderBy('name')->get(),
-            'needLabels' => PartnershipForm::needOptions(),
+            'needLabels' => PartnershipForm::allNeedLabels(),
         ]);
     }
 
@@ -126,7 +126,7 @@ class PartnershipRequestController extends Controller
             'recherche' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $needLabels = PartnershipForm::needOptions();
+        $needLabels = PartnershipForm::allNeedLabels();
 
         return CsvExporter::stream(
             CsvExporter::filename('demandes-de-partenariat'),
