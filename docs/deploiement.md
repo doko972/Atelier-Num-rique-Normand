@@ -461,6 +461,18 @@ ici.
 accessible en écriture au groupe ou à tous : un `777` sur `storage` provoque
 lui aussi une erreur 403.
 
+**Toujours `--no-dev`.** Sans cette option, Composer installe les outils de
+développement (PHPUnit, laravel-lang, Pail…), dont l'un appelle `proc_open`,
+désactivé sur le mutualisé. L'installation s'arrête alors sur :
+
+```
+In Process.php line 163:
+  The Process class relies on proc_open, which is not available on your PHP installation.
+```
+
+Le site n'est pas cassé : relancer `composer install --no-dev
+--optimize-autoloader` retire ces outils, et `package:discover` aboutit.
+
 ### 11.6 Réglages `.env` propres au mutualisé
 
 ```dotenv
