@@ -18,7 +18,9 @@
     <div class="page-header">
         <div class="container">
             <h1>{{ $offer['title'] }}</h1>
-            <p>{{ $offer['lead'] }}</p>
+            @foreach ((array) $offer['lead'] as $paragraph)
+                <p>{{ $paragraph }}</p>
+            @endforeach
 
             <p class="offer__actions btn-group">
                 <a class="btn btn--accent btn--lg" href="{{ $quoteUrl }}">{{ __('offers.common.cta_quote') }}</a>

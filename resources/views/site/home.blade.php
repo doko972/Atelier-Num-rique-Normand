@@ -75,7 +75,7 @@
                         <div class="card__body">
                             <x-icon :name="OfferController::ICONS[$key]" class="card__icon" />
                             <h3 class="card__title">
-                                <a class="card__link" href="{{ OfferController::url($key) }}">{{ __("offers.pages.{$key}.title") }}</a>
+                                <a class="card__link" href="{{ OfferController::url($key) }}">{{ OfferController::cardTitle($key) }}</a>
                             </h3>
                             <p>{{ __("offers.pages.{$key}.card") }}</p>
                         </div>

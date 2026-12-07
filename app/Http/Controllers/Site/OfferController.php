@@ -42,13 +42,13 @@ class OfferController extends Controller
      */
     public const array ICONS = [
         'wifi' => 'wifi',
-        'wifi_stone' => 'wifi',
-        'wifi_link' => 'liaison',
+        'wifi_stone' => 'maison',
+        'wifi_link' => 'wifi',
         'wifi_outdoor' => 'exterieur',
         'wifi_starlink' => 'antenne',
         'wifi_business' => 'baie',
-        'wifi_farm' => 'camera',
-        'electricians' => 'outils',
+        'wifi_farm' => 'tracteur',
+        'electricians' => 'prise',
         'collectivites' => 'administration',
         'collectivites_workshops' => 'personnes',
         'collectivites_network' => 'administration',
@@ -98,13 +98,25 @@ class OfferController extends Controller
                 : null,
             'children' => collect($offer['children'] ?? [])
                 ->map(fn (string $child): array => [
-                    'title' => __("offers.pages.{$child}.title"),
+                    'title' => self::cardTitle($child),
                     'card' => __("offers.pages.{$child}.card"),
                     'url' => route(self::ROUTES[$child]),
                     'icon' => self::ICONS[$child],
                 ])
                 ->all(),
         ]);
+    }
+
+    /**
+     * Titre court d'une page sur sa carte, ou son titre complet à défaut.
+     */
+    public static function cardTitle(string $page): string
+    {
+        $short = __("offers.pages.{$page}.card_title");
+
+        return $short === "offers.pages.{$page}.card_title"
+            ? __("offers.pages.{$page}.title")
+            : $short;
     }
 
     /**

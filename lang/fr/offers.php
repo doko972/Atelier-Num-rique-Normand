@@ -60,17 +60,24 @@ return [
         // WiFi et réseau
         // =====================================================================
         'wifi' => [
-            'title' => 'WiFi et réseau',
+            'title' => 'Réseaux, WiFi et connectivité',
             'meta_title' => 'WiFi et réseau en Suisse Normande — maisons en pierre, gîtes, entreprises',
             'meta_description' => 'Audit WiFi, mesh, ponts radio entre bâtiments, Starlink, baies de brassage autour de Condé-en-Normandie. Main-d’œuvre seule, matériel au prix public.',
-            'lead' => 'Murs en pierre de 60 centimètres, dépendances sans réseau, hameaux loin de la fibre : je trouve la solution, je vous dis quoi acheter, et je l’installe.',
-            'children' => ['wifi_stone', 'wifi_link', 'wifi_outdoor', 'wifi_starlink', 'wifi_business', 'wifi_farm'],
+            // Plusieurs paragraphes : chacun devient un <p>.
+            'lead' => [
+                'Technicien informatique de proximité, j’accompagne les entreprises, les artisans, les collectivités et les particuliers dans l’installation, la configuration et la sécurisation de leurs infrastructures réseau.',
+                'J’interviens également en complément des électriciens et des installateurs pour assurer la mise en service de leurs équipements informatiques.',
+            ],
+            // Le WiFi extérieur n'a plus sa carte : la page « Dépendances et
+            // WiFi extérieur » (liaison entre bâtiments) y renvoie.
+            'children' => ['wifi_business', 'electricians', 'wifi_farm', 'wifi_stone', 'wifi_link', 'wifi_starlink'],
         ],
 
         'wifi_stone' => [
             'parent' => 'wifi',
             'title' => 'Maisons en pierre, gîtes et chambres d’hôtes',
-            'card' => 'Le WiFi qui passe les murs épais, à tous les étages et pour vos vacanciers.',
+            'card_title' => 'Gîtes et maisons en pierre',
+            'card' => 'Une couverture WiFi adaptée aux bâtiments anciens.',
             'meta_title' => 'WiFi maison en pierre, gîte et chambre d’hôtes — Suisse Normande',
             'meta_description' => 'Le WiFi ne passe pas les murs en pierre ? Audit de couverture, WiFi mesh filaire, bornes PoE et réseau invités sécurisé pour gîtes, autour de Condé-en-Normandie.',
             'lead' => 'Dans une longère ou une maison en pierre, la box seule ne suffit jamais : le signal s’arrête au premier mur porteur. La solution n’est pas un répéteur de plus, c’est un réseau pensé pour le bâtiment.',
@@ -100,7 +107,8 @@ return [
         'wifi_link' => [
             'parent' => 'wifi',
             'title' => 'Relier les dépendances, ateliers et gîtes',
-            'card' => 'Internet dans le bâtiment d’à côté, par pont radio ou par câble.',
+            'card_title' => 'Dépendances et WiFi extérieur',
+            'card' => 'Relier vos bâtiments, ateliers et espaces extérieurs.',
             'meta_title' => 'Pont WiFi et liaison réseau entre bâtiments — Calvados, Orne',
             'meta_description' => 'Amener internet dans une dépendance, un atelier ou un gîte : pont radio point à point ou câble extérieur, installé et configuré autour de Condé-en-Normandie.',
             'lead' => 'Le bureau dans l’ancienne étable, le gîte au fond du terrain, l’atelier de l’autre côté de la cour : pas besoin d’un second abonnement, le réseau de la maison peut y aller.',
@@ -114,6 +122,9 @@ return [
                 'Ou câble extérieur, dans un fourreau existant ou une tranchée préparée par vos soins.',
                 'Raccordement au réseau de la maison et diffusion WiFi dans le bâtiment relié.',
                 'Mesure du débit de bout en bout, avant et après.',
+            ],
+            'links' => [
+                ['label' => 'Le WiFi extérieur : terrasse, piscine, cour', 'route' => 'offers.wifi.outdoor'],
             ],
             'prices' => [
                 ['label' => 'Audit réseau multi-bâtiments', 'amount' => '90 €', 'note' => 'Déduit de la facture si vous me confiez l’installation.'],
@@ -152,7 +163,8 @@ return [
         'wifi_starlink' => [
             'parent' => 'wifi',
             'title' => 'Starlink et secours internet',
-            'card' => 'Loin de la fibre, ou impossible de rester sans connexion.',
+            'card_title' => 'Starlink et secours Internet',
+            'card' => 'Des solutions pour rester connecté.',
             'meta_title' => 'Installation Starlink et secours internet 4G/5G — Suisse Normande',
             'meta_description' => 'Pose d’antenne Starlink sur toit, pignon ou mât, intégration au réseau existant, bascule automatique 4G/5G en cas de panne. Autour de Condé-en-Normandie.',
             'lead' => 'Pour les hameaux que la fibre n’atteint pas encore, et pour les professionnels qui ne peuvent pas se permettre une coupure : terminal de paiement, logiciel métier, robot de traite.',
@@ -176,7 +188,7 @@ return [
         'wifi_business' => [
             'parent' => 'wifi',
             'title' => 'Entreprises, commerces et artisans',
-            'card' => 'Baie de brassage, prises réseau, réseaux séparés et accès à distance.',
+            'card' => 'Baies, réseaux professionnels et accès sécurisés.',
             'meta_title' => 'Baie de brassage, prises RJ45 et réseau d’entreprise — Condé-en-Normandie',
             'meta_description' => 'Installation et remise au propre de baies de brassage, prises RJ45 Cat 6, réseaux séparés (VLAN), pare-feu et VPN pour TPE, commerces et artisans.',
             'lead' => 'Un interlocuteur unique pour le câblage et la configuration : la baie remise au propre, chaque prise repérée, le réseau de la caisse séparé de celui des clients.',
@@ -205,7 +217,8 @@ return [
         'wifi_farm' => [
             'parent' => 'wifi',
             'title' => 'Exploitations agricoles et vidéosurveillance',
-            'card' => 'Réseau des bâtiments d’élevage, caméras sans abonnement.',
+            'card_title' => 'Exploitations agricoles',
+            'card' => 'Connectivité des bâtiments et réseaux extérieurs.',
             'meta_title' => 'Réseau et caméras IP pour exploitations agricoles — Calvados, Orne',
             'meta_description' => 'Liaison réseau des stabulations et bâtiments d’élevage, robots de traite, caméras IP PoE avec accès smartphone sans abonnement, autour de Condé-en-Normandie.',
             'lead' => 'Robot de traite, automates, capteurs, surveillance des vêlages : les bâtiments agricoles ont besoin d’un réseau robuste, qui supporte la poussière, l’humidité et la distance.',
@@ -234,6 +247,8 @@ return [
         // =====================================================================
         'electricians' => [
             'title' => 'Électriciens et intégrateurs : vous posez, je configure',
+            'card_title' => 'Électriciens et intégrateurs',
+            'card' => 'Configuration et mise en service de vos installations.',
             'meta_title' => 'Configuration réseau pour électriciens — sous-traitance, Suisse Normande',
             'meta_description' => 'Vous posez la baie et le switch administrable, je configure le routeur, les VLAN et les bornes WiFi, et je remets un dossier de réseau à votre client. Forfait dès 110 €.',
             'lead' => 'Vous savez poser une baie et tirer les câbles. La configuration du switch administrable, des réseaux séparés et des bornes WiFi, c’est mon métier. Votre client reçoit une installation qui fonctionne, et un dossier qui le prouve.',

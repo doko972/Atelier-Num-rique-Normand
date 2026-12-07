@@ -303,9 +303,9 @@ class SiteSearch
             $documents->push($this->document(
                 'offer',
                 $offer['title'],
-                $offer['card'] ?? $offer['lead'],
+                $offer['card'] ?? implode(' ', (array) $offer['lead']),
                 OfferController::url($page),
-                $offer['lead'],
+                implode(' ', (array) $offer['lead']),
                 implode(' ', $offer['situations'] ?? []),
                 implode(' ', $offer['includes'] ?? []),
                 collect($offer['prices'] ?? [])->map(fn (array $price): string => $price['label'])->implode(' '),
